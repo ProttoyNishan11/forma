@@ -16,5 +16,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check feature suite syntax
+        run: node --check js/feature-suite.js
       - name: Test analytics calculations
         run: node --test tests/analytics.test.js
+      - name: Test six-feature integration wiring
+        run: node --test tests/feature-suite.test.js
