@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.env.*
+
+# Local application data
+*.sqlite
+*.sqlite3
+*.db
+data/
+
+# Test and coverage output
+.coverage
+htmlcov/
+.pytest_cache/
+.nyc_output/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
