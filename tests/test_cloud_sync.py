@@ -24,7 +24,7 @@ class CloudSyncTests(unittest.TestCase):
     def test_firebase_web_config_has_required_public_fields_and_no_private_credentials(self):
         config = (PROJECT / "js" / "firebase-config.js").read_text(encoding="utf-8")
         for field in ("apiKey", "authDomain", "projectId", "appId"):
-            self.assertRegex(config, rf"\\b{field}\\s*:")
+            self.assertRegex(config, rf"\b{field}\s*:")
         self.assertNotIn("BEGIN PRIVATE KEY", config)
         self.assertNotIn('"private_key"', config)
         self.assertNotIn("'private_key'", config)
