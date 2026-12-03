@@ -21,12 +21,22 @@ class CloudSyncTests(unittest.TestCase):
         self.assertIn("allow delete: if ownsAccount(uid)", rules)
         self.assertNotIn("allow read, write: if true", rules)
 
-    def test_public_firebase_config_contains_only_setup_placeholders(self):
+    def test_firebase_web_config_has_required_public_fields_and_no_private_credentials(self):
         config = (PROJECT / "js" / "firebase-config.js").read_text(encoding="utf-8")
-        self.assertIn("YOUR_FIREBASE_API_KEY", config)
-        self.assertIn("YOUR_PROJECT_ID", config)
+        for field in ("apiKey", "authDomain", "projectId", "appId"):
+            self.assertRegex(config, rf"\b{field}\s*:")
         self.assertNotIn("BEGIN PRIVATE KEY", config)
-        self.assertNotIn("private_key", config)
+        self.assertNotIn('"private_key"', config)
+        self.assertNotIn("'private_key'", config)
+        self.assertNotIn("client_email", config)
+
+    def test_cloud_applied_state_uses_the_standard_persistence_path(self):
+        source = (PROJECT / "js" / "app.js").read_text(encoding="utf-8")
+        bridge = source.split("window.FORMACloudBridge=", 1)[1]
+        self.assertIn("applyCloudState(next)", bridge)
+        self.assertIn("persist();", bridge)
+        self.assertIn("const changedWhileLoading=JSON.stringify(db)!==stateBeforeSync;", source)
+        self.assertIn("||(!isRetry&&changedWhileLoading)", source)
 
     def test_cloud_sync_is_per_user_and_uses_document_level_realtime_updates(self):
         source = (PROJECT / "js" / "cloud-sync.js").read_text(encoding="utf-8")

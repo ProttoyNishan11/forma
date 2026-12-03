@@ -2,23 +2,37 @@ name: Tests
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches: [main, "feature/**", "docs/**"]
   pull_request:
     branches: [main]
 
 jobs:
-  analytics:
+  test:
+    name: Automated tests and syntax checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Check feature suite syntax
-        run: node --check js/feature-suite.js
-      - name: Test analytics calculations
-        run: node --test tests/analytics.test.js
-      - name: Test six-feature integration wiring
-        run: node --test tests/feature-suite.test.js
+          node-version: "20"
+
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/app.js
+          node --check js/analytics.js
+          node --check js/feature-suite.js
+          node --input-type=module --check < js/cloud-sync.js
+
+      - name: Run JavaScript tests
+        run: node --test tests/analytics.test.js tests/feature-suite.test.js

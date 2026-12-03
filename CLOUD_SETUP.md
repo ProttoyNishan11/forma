@@ -1,73 +1,121 @@
-# FORMA Cloud Sync setup (Firebase Spark)
+# Firebase Cloud Sync setup
 
-FORMA Cloud Sync uses Firebase Authentication (Google sign-in) and Cloud Firestore. GitHub Pages remains the static website host. The Firebase web configuration is public; **Firestore Security Rules are what protect the records**.
+FORMA uses Firebase Authentication with Google sign-in and Cloud Firestore for optional cross-device synchronization. The published GitHub Pages site remains a static frontend; Firebase provides the remote data store.
 
-## 1. Create a Firebase project
+This guide is intended for a new Firebase project, a fork, or a replacement configuration. The current FORMA repository already contains a Firebase Web App configuration in `js/firebase-config.js`. If you are using this repository's existing project, do not replace its configuration with values from an unrelated Firebase project.
 
-1. Open https://console.firebase.google.com/ and create a project named `FORMA`.
-2. Keep the project on the **Spark (no-cost)** plan. Do not add a billing account or upgrade the project.
-3. In Project settings, add a Web App named `FORMA Web`.
-4. Copy the web app configuration shown by Firebase.
+## Before you begin
+
+- A Firebase project with a registered Web App
+- Google sign-in enabled in Firebase Authentication
+- A Cloud Firestore database
+- The Firestore rules from this repository
+- The public Web App configuration for the matching Firebase project
+
+Firebase's free-plan quotas and billing terms can change. Review the current [Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) and [Firestore quotas](https://firebase.google.com/docs/firestore/quotas) before enabling the service. Do not rely on an old quota estimate.
+
+## 1. Create or select a Firebase project
+
+1. Open the [Firebase Console](https://console.firebase.google.com/).
+2. Create a project or select the project intended for FORMA.
+3. Open **Project settings** and register a Web App, for example, `FORMA Web`.
+4. Copy the Web App configuration from **Your apps → SDK setup and configuration**.
+
+The Web App configuration contains public client identifiers. It is safe for a browser application when Firestore Security Rules are correctly configured. It is not a substitute for security rules.
 
 ## 2. Enable Google sign-in
 
-1. Open **Authentication → Sign-in method** (or **Sign-in providers**, depending on the Console layout).
-2. Enable **Google** and save.
-3. Open **Authentication → Settings → Authorized domains**.
-4. Add `prottoynishan11.github.io`. Keep `localhost` for local development if it is listed.
+1. Open **Authentication → Sign-in method** or **Sign-in providers**.
+2. Enable the **Google** provider and save the changes.
+3. Open the Authentication settings and locate **Authorized domains**.
+4. Add the hostname used by your FORMA deployment:
+   - `prottoynishan11.github.io` for the published site
+   - `localhost` for local development when using that hostname
+   - Add `127.0.0.1` as well if you sign in through that address and the Firebase Console allows it
+
+Use the exact host shown in the browser's address bar. Do not include a URL scheme or path in the authorized domain entry.
 
 ## 3. Create Cloud Firestore
 
-1. Open **Firestore Database → Create database**.
-2. Create the database in production mode.
-3. Choose a region near Bangladesh, such as `asia-south1` if it is available in your project. The location cannot be changed after creation.
-4. Open the **Rules** tab and replace the rules with the full contents of `firestore.rules` in this repository. Publish the rules.
+1. Open **Firestore Database** and create a database.
+2. Choose production mode.
+3. Select a region appropriate for your users. The database location generally cannot be changed after creation, so review the available regions before confirming.
+4. Open the **Rules** tab.
+5. Replace the rules with the complete contents of [firestore.rules](firestore.rules), then publish.
 
-The rules allow a signed-in person to access only `users/{their-own-UID}/items`. Do not replace them with public rules such as `allow read, write: if true`.
+The rules allow an authenticated user to read and change documents only beneath their own `users/{uid}/items` path. They also validate the allowed fields and item types.
 
-## 4. Add your Firebase web configuration
+**Do not use public rules**, such as `allow read, write: if true`.
 
-1. Open `js/firebase-config.js` in the FORMA GitHub repository.
-2. Replace the four placeholder values with the exact values from **Project settings → Your apps → FORMA Web → SDK setup and configuration**.
-3. Commit the file to `main`.
+## 4. Configure the web app
 
-The web config contains public identifiers, not passwords. Never paste a service-account JSON file, private key, Admin SDK credential, or Google account password into GitHub or this chat.
+Open `js/firebase-config.js` and set the four public fields from the matching Firebase Web App:
 
-## 5. First laptop sync
+- `apiKey`
+- `authDomain`
+- `projectId`
+- `appId`
 
-1. Open https://prottoynishan11.github.io/forma/ .
+The application checks these fields before attempting Firebase initialization. A missing value or a value containing a setup placeholder leaves cloud sync disabled.
+
+Do not add any of the following to this file or the repository:
+- Firebase service-account JSON
+- Admin SDK credentials
+- Private keys
+- OAuth client secrets
+- Google account passwords
+
+Commit the public Web App configuration for the site that you control. When using a fork, configure your own Firebase project rather than sharing another project's database.
+
+## 5. Sign in on the first device
+
+1. Open the published FORMA website or your local FORMA instance.
 2. Open **Settings & backup → Cloud sync**.
-3. Select **Continue with Google** and sign in with the Google account you intend to use on both devices.
-4. Keep the page open until the status reads **Synced**. FORMA merges existing local records with cloud records. Records with the same ID are reconciled per record; newer timestamped local session/weigh-in edits can be kept, while the cloud version wins when no reliable timestamp exists.
-5. Check your workouts, routines, exercises, body-weight history and settings.
+3. Choose **Continue with Google**.
+4. Sign in with the account you intend to use on your other devices.
+5. Keep the page open until the status reports **Synced**.
+6. Check that your workouts, exercises, routines, body-weight history, settings, and draft are present.
 
-## 6. Connect your iPhone
+During the first synchronization, FORMA reconciles local records with cloud records by record ID. Keep a JSON backup before connecting an existing browser dataset to a cloud account.
 
-1. Open the same FORMA website in Safari.
-2. Sign in using the same Google account.
-3. Wait for **Synced**. New changes should appear on the other signed-in device while it is online.
+## 6. Connect another device
 
-## How synchronization works
+1. Open the same FORMA deployment on the second device.
+2. Sign in with the same Google account.
+3. Wait for the sync status to report **Synced**.
+4. Confirm that a recent workout or routine is visible on both devices.
 
-- Workouts, exercises, routines, weigh-ins, settings and the current draft are stored as separate documents under your Firebase user ID.
-- Firestore listeners deliver changes to the other signed-in device.
-- Firestore's web persistent cache keeps data available offline on supported browsers, then uploads queued writes after reconnection.
-- Simultaneous edits to the exact same record use a last-write-wins approach. FORMA overlays unsynced local edits during reconciliation, but avoid editing the same workout on both devices at the same time.
-- Sign out on shared devices. The local browser cache remains on that device; use a personal, trusted device.
-- JSON backup/restore remains available as an extra safety copy. Cloud sync is not a replacement for periodic backups.
+Firestore listeners deliver updates while devices are connected. Persistent browser caching is enabled where supported, and pending changes can be sent after a connection is restored.
 
-## Free-plan limits
+## How the data is organized
 
-Firestore Standard's no-cost quota currently includes 1 GiB stored data, 50,000 document reads/day, 20,000 writes/day, 20,000 deletes/day and 10 GiB outbound transfer/month. On Spark, a product quota overage stops that product until the next quota period; it does not automatically charge a card. Check current Firebase billing documentation before setup:
-https://firebase.google.com/docs/firestore/quotas
-https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+FORMA stores separate Firestore documents beneath:
 
-Google sign-in with Firebase Authentication is a no-cost social sign-in provider. Phone/SMS authentication is not used by FORMA.
+```text
+users/{uid}/items/{itemId}
+```
+
+Document types include workouts, exercises, routines, body-weight records, profile settings, and the current workout draft. Firestore Security Rules check that the signed-in UID matches the UID in the document path.
+
+Each browser also keeps a local copy. Signing out stops cloud synchronization but does not delete that browser's local data. Use a personal device and a separate browser profile when different people need separate datasets.
+
+## Important synchronization limits
+
+- Cloud sync is intended to keep one person's records available across their devices. It is not a collaborative editing system.
+- Avoid editing the same workout or other record on two devices at the same time. Concurrent changes to the same record can conflict.
+- A cloud deletion or accidental edit can synchronize to another device. Keep periodic JSON backups.
+- A browser that has not signed in cannot access the cloud copy. Its unsynchronized changes remain in that browser until the same account is connected.
+- Cloud sync requires an internet connection for initial setup and remote updates. The local browser copy remains available while offline.
 
 ## Troubleshooting
 
-- **Setup required:** the placeholders in `js/firebase-config.js` have not been replaced.
-- **auth/unauthorized-domain:** add `prottoynishan11.github.io` to Firebase Authentication's authorized domains.
-- **permission-denied:** check that the published Firestore rules match `firestore.rules`.
-- **Offline cache:** reconnect to the internet and keep FORMA open until it shows **Synced**.
-- **Account mismatch:** this browser has already been linked to a different Firebase UID. Sign back into that account or use a separate browser profile; this guard prevents accidentally merging two people's local data.
+| Message or symptom | What to check |
+| --- | --- |
+| **Setup required** | Confirm all four public fields in `js/firebase-config.js` are filled in for the intended Firebase Web App. |
+| **auth/unauthorized-domain** | Add the exact browser hostname to Firebase Authentication's authorized domains. |
+| **permission-denied** | Confirm that the published Firestore rules match this repository's `firestore.rules` and that the user is signed in. |
+| **Sync error** | Check the browser console, network connection, Firebase project selection, and Firestore rules. |
+| **Account mismatch** | The browser is linked to another Firebase UID. Sign back into that account or use a separate browser profile. |
+| **Changes are not appearing** | Check that both devices use the same Google account and that each device reports **Synced**. Keep the app open while pending changes are sent. |
+
+For additional context on the storage model and synchronization behaviour, see [ARCHITECTURE.md](ARCHITECTURE.md).

@@ -77,7 +77,8 @@ async function syncServerState(isRetry=false){
   const response=await fetch('/api/state',{cache:'no-store'});
   if(!response.ok)throw new Error('The local database server did not respond.');
   const saved=await response.json();
-  const uploadLocal=Boolean(!saved.initialized||(isRetry&&localChangesDuringDisconnect));
+  const changedWhileLoading=JSON.stringify(db)!==stateBeforeSync;
+  const uploadLocal=Boolean(!saved.initialized||(isRetry&&localChangesDuringDisconnect)||(!isRetry&&changedWhileLoading));
   if(saved.initialized&&!uploadLocal){
    if(!saved.state||!Array.isArray(saved.state.sessions)||!Array.isArray(saved.state.exercises))throw new Error('The saved SQLite state is malformed.');
    saved.state.routines=Array.isArray(saved.state.routines)?saved.state.routines:[];const savedIssue=backupValidationError(saved.state);if(savedIssue)throw new Error('Saved SQLite data failed validation: '+savedIssue);
@@ -495,7 +496,7 @@ window.FORMACloudBridge={
    draft:next.draft&&Array.isArray(next.draft.exercises)?next.draft:null
   };
   draft=db.draft;
-  try{localStorage.setItem(STORE,JSON.stringify(db));}catch(error){console.warn('FORMA could not update its local cache after cloud sync.',error)}
+  persist();
   render();
  },
  notify(message){showToast(message)}

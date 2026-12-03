@@ -7,7 +7,16 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dateLabel(s){return new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
 function allSessions(){return Array.isArray(state().sessions)?state().sessions:[]}
-function completed(e){return (e.sets||[]).filter(function(s){return e.measurement==='reps'?s.reps!==''&&s.reps!=null:Number(s.value)>0})}
+function completed(e){
+if(!e||e.status==='skipped')return [];
+var sets=Array.isArray(e.sets)?e.sets:[];
+return sets.filter(function(s){
+if(window.FORMAAnalytics&&typeof window.FORMAAnalytics.completedSet==='function')return window.FORMAAnalytics.completedSet(e,s);
+if(!s||typeof s!=='object')return false;
+if((e.measurement||'reps')==='reps'){var reps=Number(s.reps);return s.reps!==''&&s.reps!=null&&Number.isInteger(reps)&&reps>0}
+var value=Number(s.value);return s.value!==''&&s.value!=null&&Number.isFinite(value)&&value>0
+})
+}
 function addNav(){
 [['records','Personal records','🏅','Records'],['calendar','Training calendar','▦','Calendar']].forEach(function(x){
 document.querySelectorAll('#side-nav,#mobile-nav').forEach(function(nav){if(nav.querySelector('[data-feature-page="'+x[0]+'"]'))return;var b=document.createElement('button');b.type='button';b.dataset.featurePage=x[0];b.innerHTML=nav.id==='mobile-nav'?'<span>'+x[2]+'</span><span>'+x[3]+'</span>':'<span class="nav-icon">'+x[2]+'</span>'+x[1];nav.appendChild(b)})})
@@ -24,7 +33,7 @@ function paint(){var n=document.getElementById('fr-time');if(n)n.textContent=Str
 function stop(){if(timer)clearInterval(timer);timer=null;paint()}
 function start(){if(!left)left=90;if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();timer=setInterval(function(){left=Math.max(0,left-1);paint();if(!left){stop();var n=document.getElementById('fr-note');if(n)n.textContent='Rest interval complete. Continue when ready.';if(navigator.vibrate)navigator.vibrate([160,100,160]);if('Notification'in window&&Notification.permission==='granted')new Notification('FORMA rest timer',{body:'Your rest interval is complete.'})}},1000);paint()}
 function records(){
-var m=new Map();allSessions().forEach(function(s){(s.exercises||[]).forEach(function(e){completed(e).forEach(function(st){var k=String(e.name||'Exercise').toLowerCase(),r=m.get(k)||{name:e.name||'Exercise',weight:0,reps:0,repWeight:0};if(e.measurement==='reps'){var w=Number(st.weight)||0,v=Number(st.reps)||0;if(w>r.weight){r.weight=w;r.wdate=s.date}if(v>r.reps){r.reps=v;r.repWeight=w;r.rdate=s.date}}m.set(k,r)})})});
+var m=new Map();allSessions().forEach(function(s){(s.exercises||[]).forEach(function(e){if(!e||e.status==='skipped'||(e.measurement&&e.measurement!=='reps'))return;completed(e).forEach(function(st){var k=String(e.name||'Exercise').toLowerCase(),r=m.get(k)||{name:e.name||'Exercise',weight:0,reps:0,repWeight:0};if((e.measurement||'reps')==='reps'){var w=Number(st.weight)||0,v=Number(st.reps)||0;if(w>r.weight){r.weight=w;r.wdate=s.date}if(v>r.reps){r.reps=v;r.repWeight=w;r.rdate=s.date}}m.set(k,r)})})});
 var a=Array.from(m.values()).sort(function(x,y){return x.name.localeCompare(y.name)});
 return '<div class="view"><div class="section-header"><div><h2>Personal records</h2><p>Automatically calculated from completed sets in your saved workouts.</p></div></div><section class="panel"><p class="fine-print">Historical bests are records, not targets. No max-effort testing is needed.</p>'+ (a.length?'<div class="forma-record-list">'+a.map(function(r){return '<article class="forma-record"><b>'+esc(r.name)+'</b><div><span>Best logged weight</span><strong>'+(r.weight?r.weight+' kg':'—')+'</strong><small>'+(r.wdate?dateLabel(r.wdate):'No weighted set')+'</small></div><div><span>Most reps in one set</span><strong>'+(r.reps?r.reps+' reps':'—')+'</strong><small>'+(r.rdate?dateLabel(r.rdate)+' · '+r.repWeight+' kg':'No rep record')+'</small></div></article>'}).join('')+'</div>':'<p class="no-data">Save completed workouts to build your records.</p>')+'</section></div>'
 }
@@ -43,9 +52,9 @@ function load(url,name){return new Promise(function(resolve,reject){if(window[na
 function addExports(){var box=document.querySelector('.report-options');if(!box||box.querySelector('.forma-native-exports'))return;var n=document.createElement('div');n.className='forma-native-exports';n.innerHTML='<button class="btn btn-primary" id="forma-pdf">Download PDF</button><button class="btn btn-secondary" id="forma-xlsx">Download .xlsx</button><small>Native file exports. Internet is required to load the export libraries.</small>';box.appendChild(n);document.getElementById('forma-xlsx').onclick=async function(){try{var X=await load('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','XLSX'),r=reportRows(),w=X.utils.book_new();X.utils.book_append_sheet(w,X.utils.aoa_to_sheet([['FORMA Report'],['Sessions',r.ss.length],[],...r.rows]),'Workout Details');X.writeFile(w,'forma-report.xlsx')}catch(e){alert('Could not load XLSX export. Check your internet connection.')}};document.getElementById('forma-pdf').onclick=async function(){try{var J=await load('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js','jspdf'),r=reportRows(),d=new J.jsPDF(),y=18;d.setFontSize(18);d.text('FORMA Training Report',14,y);y+=10;d.setFontSize(9);r.rows.slice(1).forEach(function(row){var lines=d.splitTextToSize(row.join(' | '),180);if(y+lines.length*5>280){d.addPage();y=18}d.text(lines,14,y);y+=lines.length*5+2});d.save('forma-report.pdf')}catch(e){alert('Could not load PDF export. Check your internet connection.')}}}
 function decorate(){addHeader();addNav();if(active){showPage(active);return}injectAnalytics();addExports()}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-feature-page]');if(b){e.preventDefault();e.stopImmediatePropagation();showPage(b.dataset.featurePage)}},true);
-document.addEventListener('forma:rendered',function(){active='';setTimeout(decorate,0)});
-document.addEventListener('forma:local-change',function(){if(active)showPage(active)});
-document.addEventListener('forma:cloud-status',function(e){var d=e.detail||{};if(d.label==='Synced'){last=new Date().toISOString();localStorage.setItem('forma-last-synced-at',last)}syncLabel(d.label||'Unknown')});
+window.addEventListener('forma:rendered',function(){active='';setTimeout(decorate,0)});
+window.addEventListener('forma:local-change',function(){if(active)showPage(active)});
+window.addEventListener('forma:cloud-status',function(e){var d=e.detail||{};if(d.label==='Synced'){last=new Date().toISOString();localStorage.setItem('forma-last-synced-at',last)}syncLabel(d.label||'Unknown')});
 window.addEventListener('online',function(){syncLabel('Online')});window.addEventListener('offline',function(){syncLabel('Offline')});
 
 document.addEventListener('DOMContentLoaded',decorate);setTimeout(decorate,0);
