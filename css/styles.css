@@ -284,7 +284,7 @@ button,
   }
 }
 
-@media (orientation: landscape) and (max-height:  thirtyrem) {
+@media (orientation: landscape) and (max-height: 30rem) {
   .mobile-nav {
     position: static;
   }
