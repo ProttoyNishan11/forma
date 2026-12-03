@@ -20,7 +20,7 @@ test('feature suite listens on the same event target used by the app', () => {
   assert.match(app, /window\.dispatchEvent\(new Event\('forma:rendered'\)/);
   assert.match(cloud, /window\.dispatchEvent\(new CustomEvent\('forma:cloud-status'/);
   for (const event of ['forma:rendered', 'forma:local-change', 'forma:cloud-status']) {
-    assert.match(suite, new RegExp("window\\\\.addEventListener\\\\('" + event + "'"));
+    assert.ok(suite.includes(`window.addEventListener('${event}'`));
   }
 });
 test('calendar distinguishes completed, missed, planned and rest days', () => {
