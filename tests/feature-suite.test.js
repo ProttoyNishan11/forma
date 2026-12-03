@@ -15,6 +15,14 @@ test('global sync badge receives cloud status and records successful sync time',
   assert.match(suite, /forma-last-synced-at/);
   assert.match(suite, /forma-global-sync/);
 });
+test('feature suite listens on the same event target used by the app', () => {
+  const app = fs.readFileSync('js/app.js', 'utf8');
+  assert.match(app, /window\.dispatchEvent\(new Event\('forma:rendered'\)/);
+  assert.match(cloud, /window\.dispatchEvent\(new CustomEvent\('forma:cloud-status'/);
+  for (const event of ['forma:rendered', 'forma:local-change', 'forma:cloud-status']) {
+    assert.match(suite, new RegExp("window\\\\.addEventListener\\\\('" + event + "'"));
+  }
+});
 test('calendar distinguishes completed, missed, planned and rest days', () => {
   for (const status of ['completed', 'missed', 'planned', 'rest']) assert.ok(suite.includes(status));
   assert.match(suite, /r\.days/);
