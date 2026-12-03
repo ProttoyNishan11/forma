@@ -48,6 +48,8 @@ test('aggregates saved sessions and completed work without counting skipped or b
   assert.equal(result.activeDays, 2);
   assert.equal(result.distanceKm, 3.2);
   assert.equal(result.byLocation.find(item => item.location === 'Gym').workouts, 1);
+  assert.equal(result.byLocation.find(item => item.location === 'Home').workouts, 1);
+  assert.equal(result.byLocation.find(item => item.location === 'Home').sets, 1);
   assert.equal(result.byLocation.find(item => item.location === 'Home').volumeKg, 0);
 });
 
