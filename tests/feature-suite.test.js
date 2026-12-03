@@ -39,6 +39,11 @@ test('reports can create native PDF and XLSX files', () => {
   assert.match(suite, /forma-report\.pdf/);
   assert.match(suite, /forma-report\.xlsx/);
 });
+test('feature calculations ignore skipped and invalid sets', () => {
+  assert.match(suite, /e\.status===?'skipped'/);
+  assert.match(suite, /Number\.isInteger\(reps\)/);
+  assert.match(suite, /FORMAAnalytics\.completedSet/);
+});
 test('feature suite has responsive styles', () => {
   assert.match(css, /forma-cal-cell/);
   assert.match(css, /@media\(max-width:760px\)/);
