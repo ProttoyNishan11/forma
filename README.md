@@ -1,64 +1,78 @@
-# FORMA — Personal Fitness Tracker
+# FORMA
 
-FORMA is a personal workout-tracking web app for logging Home, Gym, and Outdoor sessions, planning a weekly workout routine, reviewing progress, and exporting workout data. It uses a browser-based interface with a small Python server and a local SQLite database.
+**A personal workout tracker for planning training, recording sessions, and reviewing progress.**
 
-https://prottoynishan11.github.io/forma/
+[![Open FORMA](https://img.shields.io/badge/Open-FORMA-0f568a?style=flat-square)](https://prottoynishan11.github.io/forma/)
+[![Tests](https://github.com/ProttoyNishan11/forma/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ProttoyNishan11/forma/actions/workflows/tests.yml)
 
-**Theme accent:** `#0f568a`
+FORMA is a responsive web application for tracking Home, Gym, and Outdoor workouts. It includes guided workout logging, weekly routines, progress charts, advanced analytics, personal records, a training calendar, rest timing, reports, and data backup tools.
 
-> **Status:** Local, single-user application. This repository contains the app source code. It is not a hosted website, and it cannot run on GitHub Pages because it needs a Python backend and a SQLite database.
+**Live application:** https://prottoynishan11.github.io/forma/
 
 ## Features
 
-- **Workout logging:** Record session dates, start/end times, duration, body weight, notes, exercises, sets, reps, weights, and time- or distance-based entries.
-- **Home, Gym, and Outdoor categories:** Keep workout locations separate and review them individually or together.
-- **Exercise library:** Search built-in exercises and add custom exercises.
-- **Weekly workout schedule:** Create multiple routines, choose training days and locations, and assign target exercises and sets, reps, weights, or durations.
-- **Routine import/export:** Import routine plans in JSON or CSV format and export saved routines. A CSV template is available from the Schedule page.
-- **Guided logging:** Start a planned routine to load its exercises into the workout logger, then record what you actually completed and skip exercises when needed.
-- **History and statistics:** Review saved workouts and view dashboard summaries and charts.
-- **Backup and restore:** Export a full JSON backup and restore saved app data. Restoring replaces the current app records, so back up first.
-- **Reports:** Print reports or save them as PDF through the browser, and export Excel-compatible spreadsheet data.
-- **Persistent storage:** Store app state and normalized workout records in SQLite instead of relying on browser storage alone.
-- **Responsive interface:** Desktop and mobile navigation with a blue accent theme and reduced-motion support.
+### Training
+- Record workout date, location, session name, start and end times, duration, body weight, notes, exercises, and set-by-set results.
+- Track repetition-based, time-based, and distance-based exercises.
+- Use the exercise library or create custom exercises.
+- Create multiple weekly routines, import or export plans, and start a routine in the guided logger.
+- Mark planned exercises as skipped and record the work actually completed.
 
-## Technology stack
+### Progress and planning
+- Review workout history, monthly summaries, and body-weight trends.
+- Filter advanced analytics by date range and workout category: All, Gym, Home, or Outdoor.
+- Explore training time, completed sets and entries, repetitions, external-load volume, activity trends, workout-type comparisons, muscle-group distribution, and time- or distance-based activity.
+- Review basic personal records calculated from completed repetition-based sets.
+- Use the training calendar to compare saved workouts with scheduled routine days.
+- Run a rest timer with optional browser notifications and vibration where supported.
 
-- **Frontend:** HTML, CSS, and vanilla JavaScript
-- **Backend:** Python standard library (`http.server`)
-- **Database:** SQLite via Python's built-in `sqlite3` module
-- **Automated tests:** Python `unittest`; an optional JavaScript syntax check can be run with Node.js
+### Reports and data
+- Preview monthly reports and filter them by workout category.
+- Print a report or use the browser's Save as PDF option.
+- Download PDF and .xlsx reports. These download buttons load their export libraries from a public CDN and require an internet connection.
+- Export a full JSON backup and restore it later.
+- Export and import weekly routines separately in JSON or CSV format.
 
-No third-party Python packages are required for the current local version.
+Calorie values are estimates, not measurements. External-load volume is calculated from logged weight multiplied by repetitions and excludes unweighted exercises.
 
-## Requirements
+## How FORMA stores data
 
-- Python **3.10 or newer**
-- A modern browser such as Chrome, Edge, Firefox, or Safari
-- Optional: Node.js, for checking JavaScript syntax
+FORMA supports two ways to run the application.
+
+| Mode | Where it runs | Storage |
+| --- | --- | --- |
+| Published website | GitHub Pages | Browser storage, with optional Firebase Authentication and Cloud Firestore synchronization |
+| Local development | Python server on your computer | SQLite database plus a browser cache; optional Firebase sync can also be enabled |
+
+The published GitHub Pages site is a static website. GitHub Pages does not run the Python server or provide a SQLite database. When using the published site, data is stored in that browser until cloud sync is configured and you sign in. Use the same Google account on each device to synchronize records.
+
+The local Python server stores saved records in SQLite. Its default database path is `../data/forma.sqlite3`, outside the repository's website directory. The browser cache supports drafts and recovery if the local database is temporarily unavailable.
 
 ## Run locally
 
-### Windows / VS Code
+### Requirements
+- Python 3.10 or newer
+- A current version of Chrome, Edge, Firefox, or Safari
+- Node.js 20 or newer only if you want to run the JavaScript tests and syntax checks
 
-1. Clone or download this repository and open the project folder in VS Code.
-2. Open **Terminal → New Terminal**.
-3. Run:
+FORMA's local backend uses Python's standard library. No third-party Python packages are required.
+
+### Windows
+
+1. Clone or download this repository.
+2. Open the project folder in VS Code or PowerShell.
+3. Start the local server:
 
    ```powershell
    py run.py
    ```
 
-   If the `py` launcher is unavailable, try:
+   You can use `python run.py` if the Python launcher is unavailable.
 
-   ```powershell
-   python run.py
-   ```
+4. Open http://127.0.0.1:8000 in your browser.
+5. Keep the terminal open while using FORMA. Press `Ctrl+C` to stop the server.
 
-4. Open <http://127.0.0.1:8000> in your browser.
-5. Keep the terminal open while using FORMA. Press `Ctrl+C` in the terminal to stop the server.
-
-### macOS / Linux
+### macOS and Linux
 
 From the project directory, run:
 
@@ -66,121 +80,113 @@ From the project directory, run:
 python3 run.py
 ```
 
-Then open <http://127.0.0.1:8000>.
+Then open http://127.0.0.1:8000.
 
-### Port configuration
+### Configuration
 
-If port `8000` is already in use, choose another port before starting the app.
+The local server reads these optional environment variables:
 
-Windows PowerShell:
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `FORMA_HOST` | `127.0.0.1` | Local server bind address |
+| `FORMA_PORT` | `8000` | HTTP port |
+| `FORMA_DB_PATH` | `../data/forma.sqlite3` | SQLite database path |
 
+For example, to use port 8001:
+
+**Windows PowerShell**
 ```powershell
 $env:FORMA_PORT = "8001"
 py run.py
 ```
 
-macOS / Linux:
-
+**macOS and Linux**
 ```bash
 FORMA_PORT=8001 python3 run.py
 ```
 
-Then visit <http://127.0.0.1:8001>.
+The local server is intended for use on your own computer. Do not bind it to a public network interface or expose it directly to the internet.
 
-## Data storage and backups
+## Cloud synchronization
 
-- On the first run, FORMA creates its SQLite database at `../data/forma.sqlite3` relative to the project directory.
-- The SQLite database is intentionally outside the static website folder so it is not served as a downloadable website asset.
-- App state is cached in the browser to support draft recovery, while saved records are persisted through the local Python server into SQLite.
-- Use **Settings → Data & portability** to download a JSON backup before restoring data, changing installations, or moving to another computer.
-- **Restore replaces the current app data.** Save a backup of the destination app first.
-- Keep backups in a safe location outside the repository. Do not commit personal workout history or a live database to a public GitHub repository.
+This repository includes Firebase Cloud Sync using Google sign-in and Cloud Firestore. The current repository contains a Firebase Web App configuration; a fork or a separate deployment must use its own Firebase project configuration.
 
-## Import a weekly routine
+To configure a Firebase project, publish the rules in `firestore.rules`, enable Google sign-in, and follow [CLOUD_SETUP.md](CLOUD_SETUP.md). The Firestore rules restrict each signed-in account to the documents under its own user ID.
 
-Open **Workout schedule** on desktop or **Plan** on mobile.
+Cloud sync is optional. Without a configured Firebase project and a signed-in account, the app continues to use the available local browser or SQLite storage mode.
 
-You can create routines manually, upload JSON, or upload CSV. For CSV imports, use the **Download CSV template** button in the Schedule page. The expected columns are:
+**Important:** Firebase Web App configuration values are public identifiers. They are not passwords. Never commit Firebase service-account files, Admin SDK credentials, private keys, or account passwords. Keep the Firestore Security Rules in place.
 
-```text
-routine,location,days,exercise,sets,reps,weight,measurement,value,notes
-```
+See [CLOUD_SETUP.md](CLOUD_SETUP.md) for setup, account behaviour, and troubleshooting.
 
-Use one row per exercise. Rows with the same routine name are grouped together. Multiple days can be separated with semicolons, for example `Sunday;Thursday`. Valid locations are `Home`, `Gym`, and `Outdoor`.
+## Backups and privacy
 
-For JSON imports, upload a single routine object, an array of routine objects, or an object containing a `routines` array. Each routine includes a name, location, scheduled days, and an exercise list.
+- Use **Settings & backup** to download a full JSON backup regularly.
+- Restoring a backup replaces the current app records. Download a backup of the destination data before restoring.
+- Routine CSV/JSON imports are for training plans. Use the full JSON restore option to migrate workout history and settings.
+- Keep backup files and SQLite databases outside the public repository.
+- Signing out of Firebase does not erase the browser's local cache. Use a personal, trusted device and a separate browser profile when different people need separate local data.
+- If the local SQLite database is unavailable, the browser cache is retained and the app retries the local connection.
 
-The app does **not** automatically read workout routines from PDF or image files. Convert a table to the supported CSV format or enter the routine manually.
+## Tests
 
-After setting up a routine, use **Start plan** on a scheduled day. The planned exercises and target values are loaded into the logger, where you should record the sets and reps you actually completed.
-
-## Reports and calorie estimates
-
-- PDF output currently uses the browser's print dialog. Choose **Save as PDF** in the print destination.
-- The spreadsheet export is Excel-compatible SpreadsheetML with an `.xls` extension. It is **not** a native `.xlsx` workbook.
-- Calories are estimates, not direct measurements. The app uses a simplified MET-based approximation and broad assumptions based on the session's exercise category, so the displayed value can differ substantially from actual energy expenditure.
-
-## Run the tests
-
-From the project directory:
+Run the Python regression suite from the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-At the time this README was prepared, the included suite passed **44 tests** covering data validation, SQLite persistence, backup migration, routine scheduling and import, workout timing, HTTP API behavior, and safe static-file serving.
+Run the JavaScript tests with Node.js:
 
-If Node.js is installed, also run:
+```bash
+node --test tests/analytics.test.js tests/feature-suite.test.js
+```
+
+Run JavaScript syntax checks:
 
 ```bash
 node --check js/app.js
+node --check js/analytics.js
+node --check js/feature-suite.js
+node --input-type=module --check < js/cloud-sync.js
 ```
+
+GitHub Actions runs the Python suite, JavaScript tests, and syntax checks on pushes to `main` and feature branches, and on pull requests targeting `main`.
 
 ## Project structure
 
 ```text
 .
-├── index.html             # Main app page
+├── .github/workflows/
+│   └── tests.yml             # Automated test and syntax-check workflow
 ├── css/
-│   └── styles.css         # Layout, theme, and responsive styles
+│   └── styles.css            # Theme, layout, and responsive styles
 ├── js/
-│   └── app.js             # Frontend state, views, logging, and interactions
-├── server.py              # Local HTTP API and SQLite storage
-├── run.py                 # Development server entry point
+│   ├── analytics.js          # Analytics calculations
+│   ├── app.js                # Main interface, state, and workout logic
+│   ├── cloud-sync.js         # Firebase Authentication and Firestore sync
+│   ├── feature-suite.js      # Calendar, records, rest timer, and report exports
+│   └── firebase-config.js    # Public Firebase Web App configuration
 ├── tests/
+│   ├── analytics.test.js
+│   ├── feature-suite.test.js
+│   ├── test_cloud_sync.py
 │   ├── test_frontend_time.py
 │   └── test_server.py
-├── README.md
-└── ARCHITECTURE.md         # Implementation and data-model notes
+├── ARCHITECTURE.md           # Application design and storage flows
+├── CLOUD_SETUP.md            # Firebase setup and troubleshooting
+├── firestore.rules           # User-scoped Firestore security rules
+├── index.html                # Application entry point
+├── run.py                    # Local development server launcher
+└── server.py                 # HTTP API and SQLite persistence
 ```
 
-## Security and deployment notes
+## Security and project status
 
-This version is designed for **local use by one person**. It does not include user accounts, authentication, HTTPS, cloud synchronization, or multi-user conflict handling. The server listens on `127.0.0.1` by default.
+The Python server is a local development server, not a production hosting backend. It binds to `127.0.0.1` by default and does not provide public-facing authentication, HTTPS, or production access controls. Do not expose it directly to the internet.
 
-Do not expose this development server directly to the public internet or change its host to `0.0.0.0` as a substitute for production security. Hosting FORMA for remote access would require a properly secured deployment, authentication, HTTPS, persistent shared storage, and a synchronization/conflict strategy.
+The Firebase web configuration is intentionally client-side. Data access is controlled by Firestore Security Rules, so those rules must remain restricted to the authenticated user's UID.
 
-GitHub is suitable for storing and sharing the source code. **GitHub Pages alone cannot run this version** because it does not execute the Python server or provide the app's SQLite database.
+The repository currently has no license file. Do not assume that the source is available for redistribution under an open-source license.
 
-## Contributing
-
-Bug reports, feature ideas, and pull requests are welcome. When reporting a bug, include the steps to reproduce it and any relevant error message, but do not upload your personal workout database or private backup.
-
-## License
-
-No license is included in this repository by default. Add a `LICENSE` file if you intend to specify how others may use, modify, or redistribute the project.
-
-
-## Optional free cloud synchronization
-
-FORMA can synchronize the same personal dataset between a laptop and iPhone using **Firebase Authentication (Google sign-in) + Cloud Firestore** while keeping GitHub Pages as the static host.
-
-1. Follow [CLOUD_SETUP.md](CLOUD_SETUP.md) to create a Firebase project on the Spark (no-cost) plan.
-2. Enable Google sign-in, add `prottoynishan11.github.io` to Firebase Authentication's authorized domains, and create a Firestore database.
-3. Publish the user-scoped rules from [firestore.rules](firestore.rules).
-4. Replace the placeholders in `js/firebase-config.js` with the Web App configuration from your own Firebase project.
-5. Open FORMA → **Settings & backup → Cloud sync** and sign in with the same Google account on each device.
-
-Workouts, exercises, routines, body-weight entries, settings and the in-progress draft are stored as separate documents under the signed-in user's UID. Firestore listeners provide remote updates, and its persistent browser cache queues local writes for reconnection. When you first sign in, FORMA merges local records with cloud records rather than replacing the existing dataset.
-
-**Important:** The Firebase Web App configuration is public by design; never commit service-account keys or Admin SDK credentials. Firestore Security Rules must remain restricted to the authenticated user's own UID. Cloud sync is optional and remains disabled until the Firebase config placeholders are replaced. Keep periodic JSON backups as an additional recovery option. See [CLOUD_SETUP.md](CLOUD_SETUP.md) for current Spark quotas, setup and troubleshooting.
+For implementation details, see [ARCHITECTURE.md](ARCHITECTURE.md).
