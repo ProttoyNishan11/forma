@@ -135,13 +135,15 @@
       };
     }
 
-    const sessions = (Array.isArray(allSessions) ? allSessions : [])
+    const periodSessions = (Array.isArray(allSessions) ? allSessions : [])
       .filter(session => session && validISODate(session.date) &&
-        session.date >= range.start && session.date <= range.end &&
-        (chosenLocation === 'All' || chosenLocation === 'Both' || session.location === chosenLocation))
+        session.date >= range.start && session.date <= range.end)
       .slice()
       .sort((a, b) => a.date.localeCompare(b.date) ||
         String(a.startTime || '').localeCompare(String(b.startTime || '')));
+    const sessions = periodSessions.filter(session =>
+      chosenLocation === 'All' || chosenLocation === 'Both' || session.location === chosenLocation
+    );
 
     let minutes = 0;
     let sets = 0;
@@ -160,13 +162,6 @@
       const duration = sessionMinutes(session);
       minutes += duration;
       activeDates.add(session.date);
-      const locationStats = locationMap.get(session.location);
-
-      if (locationStats) {
-        locationStats.workouts += 1;
-        locationStats.minutes += duration;
-      }
-
       (Array.isArray(session.exercises) ? session.exercises : []).forEach(exercise => {
         if (!exercise || exercise.status === 'skipped') return;
         const completed = (Array.isArray(exercise.sets) ? exercise.sets : [])
@@ -182,17 +177,14 @@
 
         completed.forEach(set => {
           sets += 1;
-          if (locationStats) locationStats.sets += 1;
           if ((exercise.measurement || 'reps') === 'reps') {
             const repCount = number(set.reps);
             reps += repCount;
             muscleStats.reps += repCount;
-            if (locationStats) locationStats.reps += repCount;
             const load = number(set.weight);
             if (load > 0) {
               const work = load * repCount;
               volumeKg += work;
-              if (locationStats) locationStats.volumeKg += work;
             }
           } else if (exercise.measurement === 'seconds') {
             timeMinutes += number(set.value) / 60;
@@ -206,6 +198,26 @@
       });
     });
 
+    periodSessions.forEach(session => {
+      const stats = locationMap.get(session.location);
+      if (!stats) return;
+      stats.workouts += 1;
+      stats.minutes += sessionMinutes(session);
+      (Array.isArray(session.exercises) ? session.exercises : []).forEach(exercise => {
+        if (!exercise || exercise.status === 'skipped') return;
+        (Array.isArray(exercise.sets) ? exercise.sets : [])
+          .filter(set => completedSet(exercise, set))
+          .forEach(set => {
+            stats.sets += 1;
+            if ((exercise.measurement || 'reps') === 'reps') {
+              const repCount = number(set.reps);
+              stats.reps += repCount;
+              const load = number(set.weight);
+              if (load > 0) stats.volumeKg += load * repCount;
+            }
+          });
+      });
+    });
     const byLocation = LOCATIONS.map(location => locationMap.get(location));
     const muscles = Array.from(muscleMap.values()).sort((a, b) => b.sets - a.sets || a.muscle.localeCompare(b.muscle));
 
