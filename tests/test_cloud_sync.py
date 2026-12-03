@@ -35,6 +35,8 @@ class CloudSyncTests(unittest.TestCase):
         bridge = source.split("window.FORMACloudBridge=", 1)[1]
         self.assertIn("applyCloudState(next)", bridge)
         self.assertIn("persist();", bridge)
+        self.assertIn("const changedWhileLoading=JSON.stringify(db)!==stateBeforeSync;", source)
+        self.assertIn("||(!isRetry&&changedWhileLoading)", source)
 
     def test_cloud_sync_is_per_user_and_uses_document_level_realtime_updates(self):
         source = (PROJECT / "js" / "cloud-sync.js").read_text(encoding="utf-8")
