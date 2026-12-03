@@ -30,6 +30,12 @@ class CloudSyncTests(unittest.TestCase):
         self.assertNotIn("'private_key'", config)
         self.assertNotIn("client_email", config)
 
+    def test_cloud_applied_state_uses_the_standard_persistence_path(self):
+        source = (PROJECT / "js" / "app.js").read_text(encoding="utf-8")
+        bridge = source.split("window.FORMACloudBridge=", 1)[1]
+        self.assertIn("applyCloudState(next)", bridge)
+        self.assertIn("persist();", bridge)
+
     def test_cloud_sync_is_per_user_and_uses_document_level_realtime_updates(self):
         source = (PROJECT / "js" / "cloud-sync.js").read_text(encoding="utf-8")
         self.assertIn("collection(firestore, 'users', user.uid, 'items')", source)
