@@ -495,7 +495,7 @@ window.FORMACloudBridge={
    draft:next.draft&&Array.isArray(next.draft.exercises)?next.draft:null
   };
   draft=db.draft;
-  try{localStorage.setItem(STORE,JSON.stringify(db));}catch(error){console.warn('FORMA could not update its local cache after cloud sync.',error)}
+  persist();
   render();
  },
  notify(message){showToast(message)}
