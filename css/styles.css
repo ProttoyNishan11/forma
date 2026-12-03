@@ -58,3 +58,240 @@ body.loading::after{content:"Loading your saved workout data…";position:fixed;
 .cloud-sync-panel .cloud-status-online{color:#9ee4c8;border-color:#236d55;background:#1a5a431c}
 .cloud-sync-panel .cloud-status-warning{color:#ffd18c;border-color:#76572b;background:#76572b20}
 @media(max-width:520px){.cloud-actions .btn{flex:1}}
+
+
+/* --------------------------------------------------------------------------
+   Responsive layout refinement
+   Fluid sizing, resilient wrapping, safe-area support and component queries.
+   -------------------------------------------------------------------------- */
+:root {
+  --space-page: clamp(1rem, 3vw, 2.75rem);
+  --space-panel: clamp(1rem, 2.2vw, 1.35rem);
+  --text-body: clamp(.8125rem, .78rem + .12vw, .9rem);
+  --sidebar-width: clamp(13.5rem, 17vw, 15.25rem);
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-size: var(--text-body);
+  min-height: 100svh;
+}
+
+.app {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+.main {
+  width: 100%;
+  min-width: 0;
+  padding-inline: var(--space-page);
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+}
+
+#main-content,
+.view,
+.panel,
+.metric,
+.grid-2 > *,
+.metrics > * {
+  min-width: 0;
+}
+
+.metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+}
+
+.grid-2 {
+  grid-template-columns: minmax(0, 1.25fr) minmax(min(100%, 18rem), .9fr);
+}
+
+.panel {
+  padding: var(--space-panel);
+  overflow-wrap: anywhere;
+}
+
+.panel,
+.metric {
+  container-type: inline-size;
+}
+
+.topbar {
+  flex-wrap: wrap;
+}
+
+.topbar > :first-child {
+  min-width: min(100%, 14rem);
+}
+
+.top-actions {
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.table-wrap,
+.table-scroll,
+.history-table-wrap,
+.report-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+button,
+.btn {
+  touch-action: manipulation;
+}
+
+@container (max-width: 25rem) {
+  .panel-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: .65rem;
+  }
+
+  .metric-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav button,
+  .btn,
+  .icon-button {
+    transition:
+      color .16s ease,
+      background-color .16s ease,
+      border-color .16s ease,
+      transform .16s ease;
+  }
+}
+
+@media (max-width: 72rem) {
+  .app {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+  }
+
+  .main {
+    padding-inline: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .app {
+    display: block;
+  }
+
+  .main {
+    padding: 1.1rem clamp(.875rem, 4vw, 1.25rem) calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: .9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .date-chip {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+  }
+
+  .metric {
+    padding: clamp(.8rem, 3vw, 1.1rem);
+  }
+
+  .metric-value {
+    font-size: clamp(1.35rem, 6vw, 1.9rem);
+  }
+
+  .panel {
+    border-radius: clamp(.8rem, 3vw, 1.05rem);
+  }
+
+  .mobile-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+    min-height: calc(4.1rem + env(safe-area-inset-bottom));
+    scroll-snap-type: x proximity;
+  }
+
+  .mobile-nav button {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 23.5rem) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top-actions > .btn {
+    flex: 1 1 100%;
+  }
+
+  .welcome {
+    padding: 1.1rem;
+    align-items: flex-start;
+  }
+
+  .orb {
+    width: clamp(3.5rem, 17vw, 5rem);
+    height: clamp(3.5rem, 17vw, 5rem);
+    flex: 0 0 auto;
+    font-size: 1.5rem;
+    margin-right: .25rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height:  thirtyrem) {
+  .mobile-nav {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
