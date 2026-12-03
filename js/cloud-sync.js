@@ -55,6 +55,7 @@ import { firebaseConfig } from './firebase-config.js';
     }
     if (copy) copy.textContent = message;
     if (top) top.textContent = '☁ ' + label;
+    window.dispatchEvent(new CustomEvent('forma:cloud-status', { detail: { label, message: message || '' } }));
   }
 
   function refreshControls() {
