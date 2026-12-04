@@ -76,8 +76,10 @@ test('favorites and archive status are independent filters', () => {
 
 
 test('broad legacy muscle labels remain discoverable through more specific muscle filters', () => {
-  const result = Core.filterExercises(catalog, { muscle: 'Abdominals', status: 'all' });
-  assert.ok(result.some(item => item.id === 'old-stretch') === false);
+  const abs = Core.filterExercises([{ id: 'abs', name: 'Crunch', muscle: 'Abs', type: 'Strength' }], {
+    muscle: 'Abdominals', status: 'active'
+  });
+  assert.equal(abs.length, 1);
   const legs = Core.filterExercises([{ id: 'leg', name: 'Leg movement', muscle: 'Legs', type: 'Strength' }], {
     muscle: 'Quadriceps', status: 'active'
   });
