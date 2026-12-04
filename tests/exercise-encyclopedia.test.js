@@ -74,6 +74,16 @@ test('favorites and archive status are independent filters', () => {
   assert.equal(all.length, 4);
 });
 
+
+test('broad legacy muscle labels remain discoverable through more specific muscle filters', () => {
+  const result = Core.filterExercises(catalog, { muscle: 'Abdominals', status: 'all' });
+  assert.ok(result.some(item => item.id === 'old-stretch') === false);
+  const legs = Core.filterExercises([{ id: 'leg', name: 'Leg movement', muscle: 'Legs', type: 'Strength' }], {
+    muscle: 'Quadriceps', status: 'active'
+  });
+  assert.equal(legs.length, 1);
+});
+
 test('category and alias mapping supports the current FORMA exercise types', () => {
   assert.equal(Core.categoryFromType('Cardio'), 'Cardio & Conditioning');
   assert.equal(Core.categoryFromType('Stretching'), 'Mobility & Flexibility');
