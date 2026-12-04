@@ -158,7 +158,7 @@
   }
 
   function muscleChip(muscle) {
-    var active = state.filters.muscles.indexOf(muscle) >= 0;
+    var active = state.filters.muscles.indexOf(muscle) >= 0 || state.filters.muscle === muscle;
     return '<button type="button" class="ee-muscle-chip' + (active ? ' is-selected' : '') +
       '" aria-pressed="' + (active ? 'true' : 'false') + '" data-ee-action="muscle" data-muscle="' + esc(muscle) + '">' +
       esc(muscle) + '</button>';
@@ -400,7 +400,6 @@
           '<div class="field span-all"><label for="ee-name">Exercise name *</label><input id="ee-name" name="name" maxlength="80" required value="' + esc(item.name) + '" placeholder="e.g. Resistance band pull-apart"></div>' +
           '<div class="field span-all"><label for="ee-aliases">Alternative names</label><input id="ee-aliases" name="aliases" value="' + esc(item.aliases.join(', ')) + '" placeholder="Separate names with commas"></div>' +
           '<div class="field"><label for="ee-category-edit">Training category</label><select id="ee-category-edit" name="category">' + selectOptions(categories, item.category) + '</select></div>' +
-          '<div class="field"><label for="ee-type">Exercise type</label><select id="ee-type" name="type">' + selectOptions(['Strength', 'Cardio', 'Stretching'], item.type) + '</select></div>' +
           '<div class="field"><label for="ee-movement-type">Movement label</label><select id="ee-movement-type" name="movementType">' + selectOptions(['', 'Compound', 'Isolation', 'Unilateral', 'Isometric'], item.movementType) + '</select></div>' +
         '</div></div>' +
         '<div class="ee-editor-section"><h3>Muscles and equipment</h3><div class="form-grid">' +
@@ -442,11 +441,12 @@
     var name = String(data.get('name') || '').trim();
     if (!name) { notify('Enter an exercise name.'); return; }
     var all = exercises();
+    var incomingNames = [name].concat(splitValues(data.get('aliases'))).map(function (term) { return term.toLowerCase(); });
     var duplicate = all.some(function (item) {
       if (item.id === id) return false;
       var candidate = Core.normalizeExercise(item);
-      var terms = [candidate.name].concat(candidate.aliases);
-      return terms.some(function (term) { return term.toLowerCase() === name.toLowerCase(); });
+      var terms = [candidate.name].concat(candidate.aliases).map(function (term) { return term.toLowerCase(); });
+      return incomingNames.some(function (term) { return terms.indexOf(term) >= 0; });
     });
     if (duplicate) { notify('That name already exists as an exercise name or alternative name. Edit the existing entry instead.'); return; }
     var category = String(data.get('category') || 'Strength & Resistance');
