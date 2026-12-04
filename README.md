@@ -14,7 +14,10 @@ FORMA is a responsive web application for tracking Home, Gym, and Outdoor workou
 ### Training
 - Record workout date, location, session name, start and end times, duration, body weight, notes, exercises, and set-by-set results.
 - Track repetition-based, time-based, and distance-based exercises.
-- Use the exercise library or create custom exercises.
+- Browse the Exercise Encyclopedia with alternative-name search, category, muscle, equipment, location, status, and favorites filters.
+- Explore the front and back muscle browser, exercise details, instructions, coaching cues, variations, and optional video links.
+- Use the built-in training glossary, library legend, and movement guides.
+- Add and edit exercises, mark favorites, and archive or restore entries. Archived exercises are excluded from new workout and routine selection; historical workout and routine snapshots are retained.
 - Create multiple weekly routines, import or export plans, and start a routine in the guided logger.
 - Mark planned exercises as skipped and record the work actually completed.
 

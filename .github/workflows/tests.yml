@@ -30,9 +30,11 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check js/app.js
+          node --check js/exercise-encyclopedia-core.js
+          node --check js/exercise-encyclopedia.js
           node --check js/analytics.js
           node --check js/feature-suite.js
           node --input-type=module --check < js/cloud-sync.js
 
       - name: Run JavaScript tests
-        run: node --test tests/analytics.test.js tests/feature-suite.test.js
+        run: node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js
