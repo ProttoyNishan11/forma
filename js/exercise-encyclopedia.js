@@ -247,7 +247,7 @@
         (archived ? '<button type="button" class="btn btn-primary" data-ee-action="restore" data-id="' + esc(exercise.id) + '">Restore exercise</button>' :
           '<button type="button" class="btn btn-primary" data-ee-action="add-workout" data-id="' + esc(exercise.id) + '">＋ Add to workout</button>') +
         '<button type="button" class="btn btn-secondary" data-ee-action="edit" data-id="' + esc(exercise.id) + '">Edit</button>' +
-        (archived ? '<button type="button" class="btn btn-ghost" data-ee-action="delete" data-id="' + esc(exercise.id) + '">Delete</button>' :
+        (archived ? (exercise.custom ? '<button type="button" class="btn btn-ghost" data-ee-action="delete" data-id="' + esc(exercise.id) + '">Delete</button>' : '') :
           '<button type="button" class="btn btn-ghost" data-ee-action="archive" data-id="' + esc(exercise.id) + '">Archive</button>') +
       '</div>' +
       '<p class="ee-detail-footnote">' + (exercise.custom ? 'Custom exercise' : 'Built-in exercise') + ' · Archiving keeps previous workout records intact.</p>' +
