@@ -170,10 +170,18 @@
       '<button type="button" class="btn btn-ghost btn-small" data-ee-action="clear-muscles">Clear selection</button></div>' +
       '<div class="ee-body-panels">' +
         '<section class="ee-body-card"><div class="ee-body-title"><strong>Front of body</strong><span>Anterior</span></div>' +
-          '<div class="ee-body-figure ee-front-figure" aria-hidden="true"><span class="ee-figure-head"></span><span class="ee-figure-torso"></span><span class="ee-figure-arm left"></span><span class="ee-figure-arm right"></span><span class="ee-figure-leg left"></span><span class="ee-figure-leg right"></span></div>' +
+          '<div class="ee-body-figure ee-front-figure" role="group" aria-label="Front body muscle selector"><span class="ee-figure-head"></span><span class="ee-figure-torso"></span><span class="ee-figure-arm left"></span><span class="ee-figure-arm right"></span><span class="ee-figure-leg left"></span><span class="ee-figure-leg right"></span>' +
+            '<button type="button" class="ee-figure-target target-shoulders" data-ee-action="muscle" data-muscle="Shoulders" aria-pressed="' + (state.filters.muscles.indexOf('Shoulders') >= 0 || state.filters.muscle === 'Shoulders') + '">Shoulders</button>' +
+            '<button type="button" class="ee-figure-target target-chest" data-ee-action="muscle" data-muscle="Chest" aria-pressed="' + (state.filters.muscles.indexOf('Chest') >= 0 || state.filters.muscle === 'Chest') + '">Chest</button>' +
+            '<button type="button" class="ee-figure-target target-abs" data-ee-action="muscle" data-muscle="Abs" aria-pressed="' + (state.filters.muscles.indexOf('Abs') >= 0 || state.filters.muscle === 'Abs') + '">Abs</button>' +
+            '<button type="button" class="ee-figure-target target-quads" data-ee-action="muscle" data-muscle="Quadriceps" aria-pressed="' + (state.filters.muscles.indexOf('Quadriceps') >= 0 || state.filters.muscle === 'Quadriceps') + '">Quads</button></div>' +
           '<div class="ee-muscle-chips">' + frontMuscles.map(muscleChip).join('') + '</div></section>' +
         '<section class="ee-body-card"><div class="ee-body-title"><strong>Back of body</strong><span>Posterior</span></div>' +
-          '<div class="ee-body-figure ee-back-figure" aria-hidden="true"><span class="ee-figure-head"></span><span class="ee-figure-torso"></span><span class="ee-figure-arm left"></span><span class="ee-figure-arm right"></span><span class="ee-figure-leg left"></span><span class="ee-figure-leg right"></span></div>' +
+          '<div class="ee-body-figure ee-back-figure" role="group" aria-label="Back body muscle selector"><span class="ee-figure-head"></span><span class="ee-figure-torso"></span><span class="ee-figure-arm left"></span><span class="ee-figure-arm right"></span><span class="ee-figure-leg left"></span><span class="ee-figure-leg right"></span>' +
+            '<button type="button" class="ee-figure-target target-traps" data-ee-action="muscle" data-muscle="Traps" aria-pressed="' + (state.filters.muscles.indexOf('Traps') >= 0 || state.filters.muscle === 'Traps') + '">Traps</button>' +
+            '<button type="button" class="ee-figure-target target-back" data-ee-action="muscle" data-muscle="Back" aria-pressed="' + (state.filters.muscles.indexOf('Back') >= 0 || state.filters.muscle === 'Back') + '">Back</button>' +
+            '<button type="button" class="ee-figure-target target-glutes" data-ee-action="muscle" data-muscle="Glutes" aria-pressed="' + (state.filters.muscles.indexOf('Glutes') >= 0 || state.filters.muscle === 'Glutes') + '">Glutes</button>' +
+            '<button type="button" class="ee-figure-target target-hamstrings" data-ee-action="muscle" data-muscle="Hamstrings" aria-pressed="' + (state.filters.muscles.indexOf('Hamstrings') >= 0 || state.filters.muscle === 'Hamstrings') + '">Hamstrings</button></div>' +
           '<div class="ee-muscle-chips">' + backMuscles.map(muscleChip).join('') + '</div></section>' +
       '</div>' +
       '<div class="ee-selection-note">' + (state.filters.muscles.length
