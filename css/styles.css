@@ -490,3 +490,17 @@ button,
 @media(max-width:1100px){.ee-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ee-catalog-layout{grid-template-columns:minmax(0,1fr)}.ee-detail-panel{position:static}.ee-results-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.ee-hero{padding:18px;flex-direction:column}.ee-hero .btn{width:100%;justify-content:center}.ee-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.ee-tabs{margin-bottom:14px}.ee-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ee-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ee-body-panels{grid-template-columns:1fr}.ee-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ee-legend-row{grid-template-columns:1fr;gap:5px}.ee-editor-section .form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.ee-workspace-heading{align-items:flex-start;flex-direction:column}.ee-filter-grid{grid-template-columns:1fr 1fr}.ee-results-grid{grid-template-columns:1fr}.ee-resource-grid{grid-template-columns:1fr}.ee-filter-footer{align-items:flex-start}.ee-detail-facts{grid-template-columns:1fr 1fr}.ee-editor-section .form-grid{grid-template-columns:1fr}.ee-editor-section .span-all{grid-column:auto}.ee-tabs{gap:3px}.ee-tab{padding:9px 10px;font-size:10px}}
+
+
+/* Accessible clickable regions on the Exercise Encyclopedia muscle silhouettes */
+.ee-figure-target{position:absolute;z-index:2;border:1px solid #6aabc5;background:#123a58eF;color:#d2f5ff;border-radius:6px;padding:3px 5px;font-size:7px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 2px 8px #07111c66}
+.ee-figure-target:hover,.ee-figure-target[aria-pressed=true]{background:#1676a5;border-color:#a3eaff;color:white;box-shadow:0 0 0 2px #61c9f533}
+.ee-figure-target:focus-visible{outline:2px solid #9aeaff;outline-offset:2px}
+.ee-figure-target.target-shoulders{top:27px;left:calc(50% - 27px)}
+.ee-figure-target.target-chest{top:43px;left:calc(50% - 17px)}
+.ee-figure-target.target-abs{top:61px;left:calc(50% - 12px)}
+.ee-figure-target.target-quads{top:82px;left:calc(50% - 18px)}
+.ee-figure-target.target-traps{top:28px;left:calc(50% - 16px)}
+.ee-figure-target.target-back{top:44px;left:calc(50% - 15px)}
+.ee-figure-target.target-glutes{top:63px;left:calc(50% - 17px)}
+.ee-figure-target.target-hamstrings{top:83px;left:calc(50% - 25px)}
