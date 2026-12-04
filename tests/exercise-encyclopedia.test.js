@@ -120,7 +120,7 @@ test('the app loads the encyclopedia in dependency order and keeps archived item
   assert.ok(html.indexOf('js/app.js') < html.indexOf('js/exercise-encyclopedia-core.js'));
   assert.ok(html.indexOf('js/exercise-encyclopedia-core.js') < html.indexOf('js/exercise-encyclopedia.js'));
   assert.ok(html.indexOf('js/exercise-encyclopedia.js') < html.indexOf('js/feature-suite.js'));
-  assert.match(app, /status\|\|'active'\) !== 'archived'/);
+  assert.match(app, /status\|\|'active'\)!=='archived'/);
   assert.match(ui, /Training glossary/);
   assert.match(ui, /Library legend/);
   assert.match(ui, /Movement guides/);
