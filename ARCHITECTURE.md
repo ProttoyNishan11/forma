@@ -11,11 +11,15 @@ index.html
   ├── css/styles.css
   ├── js/analytics.js
   ├── js/app.js
+  ├── js/exercise-encyclopedia-core.js
+  ├── js/exercise-encyclopedia.js
   ├── js/feature-suite.js
   └── js/cloud-sync.js (ES module)
 ```
 
 - `app.js` owns the main UI, workout state, navigation, logging, routines, history, reports, and browser persistence.
+- `exercise-encyclopedia-core.js` provides compatible exercise metadata normalization, catalog filtering, and safe-deletion checks.
+- `exercise-encyclopedia.js` adds the searchable Exercise Encyclopedia, optional muscle browser, detail/editor panels, favorites, archive/restore actions, glossary, legend, and movement guides. It persists optional exercise metadata through the existing cloud bridge.
 - `analytics.js` calculates range- and location-based training metrics from saved session data.
 - `feature-suite.js` adds the training calendar, basic personal records, rest timer, sync-status indicator, analytics comparison panel, and downloadable report actions.
 - `cloud-sync.js` initializes Firebase Authentication and Firestore when a valid web configuration is present.
@@ -23,6 +27,12 @@ index.html
 - `firestore.rules` limits cloud document access to the authenticated user's own UID.
 
 The frontend state is stored under the browser local-storage key `forma-fitness-v1`.
+
+## 5. Exercise encyclopedia and compatibility
+
+The Exercise Encyclopedia extends the existing `exercises` array instead of introducing a second catalog. Existing fields (`id`, `name`, `muscle`, `equipment`, `location`, `type`, `measurement`, and `custom`) remain supported. Optional metadata includes `category`, `secondaryMuscles`, `aliases`, `movementType`, `instructions`, `coachingCues`, `commonMistakes`, `regressions`, `progressions`, `videoUrl`, `favorite`, and `status`.
+
+Legacy entries are interpreted at display time: `Strength` maps to Strength & Resistance, `Cardio` maps to Cardio & Conditioning, and `Stretching` maps to Mobility & Flexibility. Their original `type` and `muscle` values are not rewritten during migration. Archived entries remain in the catalog and synchronized state, but are excluded from normal exercise and routine pickers. Saved workout entries and existing routine snapshots remain intact. Permanent deletion is restricted to archived custom exercises with no workout, draft, or routine references.
 
 ## 2. Runtime modes
 
