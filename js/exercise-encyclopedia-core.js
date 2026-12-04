@@ -65,6 +65,28 @@
     return exerciseLocation === 'Both' || exerciseLocation === selectedLocation;
   }
 
+  function muscleMatches(target, selected) {
+    var a = text(target).toLowerCase();
+    var b = text(selected).toLowerCase();
+    if (!a || !b) return false;
+    if (a === b) return true;
+    var related = {
+      'lats': ['back'],
+      'back': ['lats'],
+      'quadriceps': ['legs'],
+      'hamstrings': ['legs'],
+      'glutes': ['legs'],
+      'calves': ['legs'],
+      'adductors': ['legs'],
+      'abductors': ['legs'],
+      'hip flexors': ['legs'],
+      'abdominals': ['abs'],
+      'abs': ['abdominals', 'obliques'],
+      'obliques': ['abs']
+    };
+    return (related[b] || []).indexOf(a) >= 0 || (related[a] || []).indexOf(b) >= 0;
+  }
+
   function filterExercises(exercises, filters) {
     var f = filters || {};
     var status = f.status || 'active';
@@ -79,9 +101,9 @@
       if (category && category !== 'All' && exercise.category !== category) return false;
       if (!matchesLocation(exercise.location, f.location)) return false;
       if (equipment && !exercise.equipment.toLowerCase().includes(equipment)) return false;
-      var targets = [exercise.muscle].concat(exercise.secondaryMuscles).map(function (item) { return item.toLowerCase(); });
-      if (muscle && muscle !== 'all' && targets.indexOf(muscle) < 0) return false;
-      if (muscles.length && !muscles.some(function (item) { return targets.indexOf(item) >= 0; })) return false;
+      var targets = [exercise.muscle].concat(exercise.secondaryMuscles);
+      if (muscle && muscle !== 'all' && !targets.some(function (target) { return muscleMatches(target, muscle); })) return false;
+      if (muscles.length && !muscles.some(function (item) { return targets.some(function (target) { return muscleMatches(target, item); }); })) return false;
       if (query) {
         var searchable = [
           exercise.name, exercise.muscle, exercise.equipment, exercise.type,
