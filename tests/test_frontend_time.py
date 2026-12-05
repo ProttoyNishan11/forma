@@ -3,6 +3,7 @@ import re
 import shutil
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -205,6 +206,26 @@ assert.equal(durationLabel(45), '45 min');
 assert.equal(durationLabel(60), '1h 0m');
 """
         self.run_node(script)
+
+
+class AnatomyAssetTests(unittest.TestCase):
+    def test_muscle_map_svg_is_valid_and_keyboard_accessible(self):
+        asset = PROJECT / "assets" / "exercise-muscle-map.svg"
+        root = ET.parse(asset).getroot()
+        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        groups = root.findall(".//{http://www.w3.org/2000/svg}g[@data-muscle]")
+        names = [group.attrib["data-muscle"] for group in groups]
+        self.assertEqual(len(groups), 13)
+        self.assertEqual(len(set(names)), 13)
+        for group in groups:
+            self.assertEqual(group.attrib.get("role"), "button")
+            self.assertEqual(group.attrib.get("tabindex"), "0")
+            self.assertEqual(group.attrib.get("aria-pressed"), "false")
+            self.assertTrue(group.attrib.get("aria-label"))
+        self.assertGreater(len(root.findall(".//{http://www.w3.org/2000/svg}path")), 100)
+        self.assertEqual(root.findall(".//{http://www.w3.org/2000/svg}script"), [])
+
+
 
 
 if __name__ == "__main__":
