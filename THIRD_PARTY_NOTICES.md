@@ -75,7 +75,7 @@ including exercise data, translations, images, animations, and videos (the
 
 6. Contributor Assignment  
    By submitting any code, documentation, or other contributions (the
-   Contribution) to this project, you hereby assign all right, title,
+   "Contribution") to this project, you hereby assign **all** right, title,
    and interest in the Contribution to the original author (codewithcj). You
    waive any claim of ownership or compensation for your Contribution, and
    acknowledge that contributions do not grant the contributor any rights to
@@ -83,12 +83,12 @@ including exercise data, translations, images, animations, and videos (the
 
    Where a Contribution is a photo or video in which the contributor or
    another person appears, or that was generated or animated from footage or
-   images of a person, the contributor may instead grant the original author
-   a perpetual, worldwide, irrevocable, royalty-free license to use, modify,
+   images of a person, the contributor may instead grant the original author a
+   perpetual, worldwide, irrevocable, royalty-free license to use, modify,
    sublicense, and distribute it, and confirms that every such person has
    consented to that use. For any media Contribution, the contributor confirms
    they have the right to license it under these terms, including under the
-   terms of any tool or source material used to make the media.
+   terms of any tool or source material used to make it.
 
 7. Termination  
    This license terminates automatically if you breach any of its terms,
@@ -108,7 +108,13 @@ including exercise data, translations, images, animations, and videos (the
    permission from the author. Redistributing unmodified files in which they
    appear, for non-commercial purposes under these terms, is permitted.
 
-> "codewithcj" refers to the GitHub handle of the original author.
+---
+
+For commercial use, licensing, or partnership inquiries, please contact the author:
+https://github.com/codewithcj
+
+> **Note:** "codewithcj" refers to the GitHub handle of the original author.
+
 
 ### Exercise data: MIT License
 
