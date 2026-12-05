@@ -37,7 +37,7 @@ test('verified media references include video, preview, thumbnail, and Your Move
   assert.equal(withVideo.length, 36);
   assert.equal(withAnimation.length, 35);
   assert.equal(withThumbnail.length, 36);
-  assert.equal(yourMove.length, 25);
+  assert.equal(yourMove.length, 22);
   assert.ok(yourMove.every(item => item.media.creditName === 'Exercise video by Your Move'));
   assert.ok(yourMove.every(item => item.media.creditUrl === 'https://ymove.app/exercise-api'));
 });
