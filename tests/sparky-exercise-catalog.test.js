@@ -99,6 +99,9 @@ test('video-only filtering and demonstration markup are wired into the Encyclope
   assert.match(ui, /ee-demo-animation/);
   assert.equal(data.filter(item => item.media && item.media.licenseId === 'ymove-free-video').length, 25);
   assert.match(core, /f.hasVideo/);
+  const videoFiltered = Core.filterExercises(data, { hasVideo: true, status: 'active' });
+  assert.equal(videoFiltered.length, 36);
+  assert.ok(videoFiltered.every(item => item.videoUrl));
 });
 
 test('workout and routine selection use the combined catalog while preserving the existing IDs', () => {
