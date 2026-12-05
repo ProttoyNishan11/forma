@@ -6,7 +6,7 @@
 
   var state = {
     tab: 'exercises',
-    filters: { query: '', category: 'All', muscle: 'All', equipment: '', location: 'All', status: 'active', favoritesOnly: false, muscles: [] },
+    filters: { query: '', category: 'All', muscle: 'All', equipment: '', location: 'All', status: 'active', favoritesOnly: false, hasVideo: false, muscles: [] },
     selectedId: '',
     muscleBrowserOpen: false
   };
@@ -64,7 +64,7 @@
   }
 
   function exercises() {
-    return Array.isArray(currentState().exercises) ? currentState().exercises : [];
+    var snapshot = currentState();\n    var stored = Array.isArray(snapshot.exercises) ? snapshot.exercises : [];\n    var catalog = window.FORMASparkyCatalog;\n    return catalog && typeof catalog.getAll === 'function' ? catalog.getAll(stored) : stored;
   }
 
   function notify(message) {
@@ -80,7 +80,7 @@
       return false;
     }
     var snapshot = currentState();
-    snapshot.exercises = items;
+    var storedIds = Object.create(null);\n    (Array.isArray(snapshot.exercises) ? snapshot.exercises : []).forEach(function (item) { if (item && item.id != null) storedIds[String(item.id)] = true; });\n    snapshot.exercises = (Array.isArray(items) ? items : []).filter(function (item) {\n      return item && (storedIds[String(item.id)] || item.custom === true || item.catalogOverride === true);\n    });
     api.applyCloudState(snapshot);
     if (message) notify(message);
     return true;
@@ -193,7 +193,7 @@
         '<label><span>Workout location</span><select id="ee-location">' + selectOptions(['All', 'Gym', 'Home', 'Outdoor'], f.location) + '</select></label>' +
         '<label><span>Library status</span><select id="ee-status">' + selectOptions(['active', 'archived', 'all'], f.status) + '</select></label>' +
       '</div>' +
-      '<div class="ee-filter-footer"><label class="ee-check"><input id="ee-favorites" type="checkbox"' + (f.favoritesOnly ? ' checked' : '') + '><span>☆ Favorites only</span></label>' +
+      '<div class="ee-filter-footer"><label class="ee-check"><input id="ee-favorites" type="checkbox"' + (f.favoritesOnly ? ' checked' : '') + '><span>☆ Favorites only</span></label><label class="ee-check"><input id="ee-video-only" type="checkbox"' + (f.hasVideo ? ' checked' : '') + '><span>▶ Video demonstrations only</span></label>' +
         '<button type="button" class="ee-text-button" data-ee-action="clear-filters">Clear all filters</button></div>' +
     '</section>';
   }
@@ -208,9 +208,9 @@
       '<div class="ee-card-top"><span class="ee-category-mark">' + (exercise.category === 'Cardio & Conditioning' ? '↗' : exercise.category === 'Mobility & Flexibility' ? '⌁' : exercise.category === 'Sports & Activities' ? '◎' : '✳') + '</span>' +
         '<button type="button" class="ee-favorite" aria-label="' + (exercise.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + (exercise.favorite ? 'true' : 'false') + '" data-ee-action="favorite" data-id="' + esc(exercise.id) + '">' + (exercise.favorite ? '★' : '☆') + '</button></div>' +
       '<button type="button" class="ee-card-title" data-ee-action="select" data-id="' + esc(exercise.id) + '">' + esc(exercise.name) + '</button>' +
-      '<div class="ee-card-subtitle">' + esc(exercise.category) + (exercise.movementType ? ' · ' + esc(exercise.movementType) : '') + '</div>' +
+      '<div class="ee-card-subtitle">' + esc(exercise.category) + (exercise.movementType ? ' · ' + esc(exercise.movementType) : '') + (exercise.difficulty ? ' · ' + esc(exercise.difficulty) : '') + '</div>' +
       '<div class="ee-card-tags">' + tags + '</div>' +
-      '<div class="ee-card-meta"><span>⌑ ' + esc(exercise.equipment) + '</span><span>⌖ ' + esc(exercise.location) + '</span></div>' +
+      '<div class="ee-card-meta"><span>⌑ ' + esc(exercise.equipment) + '</span><span>⌖ ' + esc(exercise.location) + '</span>' + (exercise.videoUrl || (exercise.media && exercise.media.videoUrl) ? '<span class="ee-video-available">▶ Video</span>' : '') + '</div>' +
       '<div class="ee-card-foot"><span>' + (exercise.status === 'archived' ? '<em class="ee-status archived">Archived</em>' : '<em class="ee-status">Active</em>') + '</span>' +
       '<button type="button" class="ee-text-button" data-ee-action="select" data-id="' + esc(exercise.id) + '">Details ↗</button></div>' +
     '</article>';
@@ -220,7 +220,7 @@
     if (!exercise) {
       return '<aside class="ee-detail-panel ee-detail-empty"><div class="ee-empty-icon">✳</div><h3>Explore an exercise</h3><p>Select a movement from the catalog to see its muscles, equipment, tracking method, notes, and available actions.</p></aside>';
     }
-    var video = safeVideoUrl(exercise.videoUrl);
+    var media = exercise.media && typeof exercise.media === 'object' ? exercise.media : {};\n    var video = safeVideoUrl(exercise.videoUrl || media.videoUrl);\n    var animation = safeVideoUrl(media.animationUrl);\n    var thumbnail = safeVideoUrl(media.thumbnailUrl);\n    var youtube = safeVideoUrl(exercise.youtubeUrl || media.youtubeUrl);\n    var landscapeVideo = safeVideoUrl(media.videoHorizontalUrl);
     var archived = exercise.status === 'archived';
     var primary = '<span class="ee-muscle-pill primary">' + esc(exercise.muscle) + '</span>';
     var secondary = exercise.secondaryMuscles.length
@@ -233,16 +233,16 @@
       '<div class="ee-detail-top"><span class="ee-detail-kicker">EXERCISE DETAILS</span>' +
         '<button type="button" class="ee-favorite detail-favorite" data-ee-action="favorite" data-id="' + esc(exercise.id) + '" aria-label="' + (exercise.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + (exercise.favorite ? 'true' : 'false') + '">' + (exercise.favorite ? '★' : '☆') + '</button></div>' +
       '<h3>' + esc(exercise.name) + '</h3>' +
-      '<div class="ee-detail-tags"><span class="ee-tag primary">' + esc(exercise.category) + '</span>' + (exercise.movementType ? '<span class="ee-tag">' + esc(exercise.movementType) + '</span>' : '') +
+      '<div class="ee-detail-tags"><span class="ee-tag primary">' + esc(exercise.category) + '</span>' + (exercise.movementType ? '<span class="ee-tag">' + esc(exercise.movementType) + '</span>' : '') + (exercise.difficulty ? '<span class="ee-tag">' + esc(exercise.difficulty) + '</span>' : '') +
         '<span class="ee-status' + (archived ? ' archived' : '') + '">' + (archived ? 'Archived' : 'Active') + '</span></div>' +
       '<div class="ee-detail-section"><h4>Muscles</h4><div class="ee-muscle-list"><div><span class="ee-muted">Primary</span>' + primary + '</div><div><span class="ee-muted">Secondary</span><div class="ee-muscle-pills">' + secondary + '</div></div></div></div>' +
-      '<div class="ee-detail-facts"><div><span>Equipment</span><strong>' + esc(exercise.equipment) + '</strong></div><div><span>Workout location</span><strong>' + esc(exercise.location) + '</strong></div><div><span>Tracking method</span><strong>' + esc(measurementLabel(exercise.measurement)) + '</strong></div><div><span>Movement type</span><strong>' + esc(exercise.movementType || 'Not specified') + '</strong></div></div>' +
+      '<div class="ee-detail-facts"><div><span>Equipment</span><strong>' + esc(exercise.equipment) + '</strong></div><div><span>Workout location</span><strong>' + esc(exercise.location) + '</strong></div><div><span>Tracking method</span><strong>' + esc(measurementLabel(exercise.measurement)) + '</strong></div><div><span>Movement type</span><strong>' + esc(exercise.movementType || 'Not specified') + '</strong></div><div><span>Difficulty</span><strong>' + esc(exercise.difficulty || 'Not specified') + '</strong></div></div>' +
       detailBlock('Instructions', exercise.instructions) +
       detailBlock('Coaching cues', exercise.coachingCues) +
       detailBlock('Common mistakes', exercise.commonMistakes) +
       detailBlock('Easier variation', exercise.regressions) +
       detailBlock('Progression / harder variation', exercise.progressions) +
-      (video ? '<section class="ee-detail-section"><h4>Video reference</h4><a class="ee-video-link" href="' + esc(video) + '" target="_blank" rel="noopener noreferrer">Open exercise video ↗</a></section>' : '') +
+      (video || animation || thumbnail || youtube ? '<section class="ee-detail-section ee-demo-section"><h4>Exercise demonstration</h4>' + (video ? '<video class="ee-demo-video" controls playsinline preload="none"' + (thumbnail ? ' poster="' + esc(thumbnail) + '"' : '') + '><source src="' + esc(video) + '" type="video/mp4">Your browser does not support embedded video. <a href="' + esc(video) + '">Open the video</a>.</video>' : thumbnail ? '<img class="ee-demo-image" src="' + esc(thumbnail) + '" alt="' + esc(exercise.name) + ' demonstration thumbnail" loading="lazy">' : '') + (animation ? '<details class="ee-animation-details"><summary>Show animated preview</summary><img class="ee-demo-animation" src="' + esc(animation) + '" alt="Animated preview of ' + esc(exercise.name) + '" loading="lazy"></details>' : '') + (landscapeVideo ? '<a class="ee-video-link" href="' + esc(landscapeVideo) + '" target="_blank" rel="noopener noreferrer">Open landscape video ↗</a>' : '') + (youtube ? '<a class="ee-video-link" href="' + esc(youtube) + '" target="_blank" rel="noopener noreferrer">Open credited YouTube demonstration ↗</a>' : '') + (media.creditName ? '<p class="ee-media-credit">' + (media.creditUrl ? '<a href="' + esc(safeVideoUrl(media.creditUrl)) + '" target="_blank" rel="noopener noreferrer">' + esc(media.creditName) + '</a>' : esc(media.creditName)) + '</p>' : '') + '</section>' : '') +
       '<div class="ee-detail-actions">' +
         (archived ? '<button type="button" class="btn btn-primary" data-ee-action="restore" data-id="' + esc(exercise.id) + '">Restore exercise</button>' :
           '<button type="button" class="btn btn-primary" data-ee-action="add-workout" data-id="' + esc(exercise.id) + '">＋ Add to workout</button>') +
@@ -250,7 +250,7 @@
         (archived ? (exercise.custom ? '<button type="button" class="btn btn-ghost" data-ee-action="delete" data-id="' + esc(exercise.id) + '">Delete</button>' : '') :
           '<button type="button" class="btn btn-ghost" data-ee-action="archive" data-id="' + esc(exercise.id) + '">Archive</button>') +
       '</div>' +
-      '<p class="ee-detail-footnote">' + (exercise.custom ? 'Custom exercise' : 'Built-in exercise') + ' · Archiving keeps previous workout records intact.</p>' +
+      '<p class="ee-detail-footnote">' + (exercise.catalogSource === 'SparkyFitness' ? 'SparkyFitness Exercise Library reference' : exercise.custom ? 'Custom exercise' : 'Built-in exercise') + ' · Archiving keeps previous workout records intact.</p>' +
     '</aside>';
   }
 
@@ -397,14 +397,14 @@
       var equipment = document.getElementById('ee-equipment');
       var location = document.getElementById('ee-location');
       var status = document.getElementById('ee-status');
-      var favorites = document.getElementById('ee-favorites');
+      var favorites = document.getElementById('ee-favorites');\n      var videoOnly = document.getElementById('ee-video-only');
       if (query) query.value = state.filters.query;
       if (category) category.value = state.filters.category;
       if (muscle) muscle.value = state.filters.muscle;
       if (equipment) equipment.value = state.filters.equipment;
       if (location) location.value = state.filters.location;
       if (status) status.value = state.filters.status;
-      if (favorites) favorites.checked = state.filters.favoritesOnly;
+      if (favorites) favorites.checked = state.filters.favoritesOnly;\n      if (videoOnly) videoOnly.checked = state.filters.hasVideo;
       resultsMarkup();
       if (state.tab === 'muscles') loadMuscleMap();
     }
@@ -438,7 +438,7 @@
     } else if (id === 'ee-equipment') state.filters.equipment = value;
     else if (id === 'ee-location') state.filters.location = value;
     else if (id === 'ee-status') state.filters.status = value;
-    else if (id === 'ee-favorites') state.filters.favoritesOnly = Boolean(value);
+    else if (id === 'ee-favorites') state.filters.favoritesOnly = Boolean(value);\n    else if (id === 'ee-video-only') state.filters.hasVideo = Boolean(value);
   }
 
   function openEditor(id) {
@@ -520,7 +520,7 @@
     var videoUrl = String(data.get('videoUrl') || '').trim();
     if (videoUrl && !safeVideoUrl(videoUrl)) { notify('Use a valid http or https video URL.'); return; }
     var previous = all.find(function (item) { return item.id === id; });
-    var item = Object.assign({}, previous || {}, {
+    var item = Object.assign({}, previous || {}, {\n      catalogOverride: Boolean((previous && previous.catalogOverride) || (previous && previous.catalogSource === 'SparkyFitness') || (!previous && id.indexOf('sf-') === 0)),
       id: id || ('ex-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8)),
       name: name,
       muscle: String(data.get('muscle') || 'Full body'),
@@ -564,7 +564,7 @@
     var all = exercises();
     var next = all.map(function (item) {
       if (item.id !== id) return item;
-      return updater(Core.normalizeExercise(item));
+      var updated = updater(Core.normalizeExercise(item));\n      if (updated.catalogSource === 'SparkyFitness' && !updated.custom) updated.catalogOverride = true;\n      return updated;
     });
     saveExercises(next, message);
   }
@@ -587,7 +587,7 @@
     if (action === 'new') { openEditor(''); return; }
     if (action === 'close-editor') { document.getElementById('modal-root').innerHTML = ''; return; }
     if (action === 'clear-filters') {
-      state.filters = { query: '', category: 'All', muscle: 'All', equipment: '', location: 'All', status: 'active', favoritesOnly: false, muscles: [] };
+      state.filters = { query: '', category: 'All', muscle: 'All', equipment: '', location: 'All', status: 'active', favoritesOnly: false, hasVideo: false, muscles: [] };
       paintWorkspace();
       return;
     }
@@ -683,7 +683,7 @@
   function handleChange(event) {
     var target = event.target;
     if (!target || !target.id) return;
-    if (['ee-category', 'ee-muscle', 'ee-location', 'ee-status', 'ee-favorites'].indexOf(target.id) >= 0) {
+    if (['ee-category', 'ee-muscle', 'ee-location', 'ee-status', 'ee-favorites', 'ee-video-only'].indexOf(target.id) >= 0) {
       setFilterFromControl(target.id, target.type === 'checkbox' ? target.checked : target.value);
       refreshResults();
     }
