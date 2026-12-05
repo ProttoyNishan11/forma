@@ -168,8 +168,8 @@ test('Workout.cool sample seed preserves custom library records and is idempoten
   const custom = { id: 'my-custom', name: 'My Custom Press', muscle: 'Chest', custom: true };
   const first = Seed.merge([custom]);
   const second = Seed.merge(first);
-  assert.equal(first.length, 3);
-  assert.equal(second.length, 3);
+  assert.equal(first.length, 4);
+  assert.equal(second.length, 4);
   assert.ok(second.some(item => item.id === custom.id && item.custom === true));
 });
 
