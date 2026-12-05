@@ -8,7 +8,8 @@
     tab: 'exercises',
     filters: { query: '', category: 'All', muscle: 'All', equipment: '', location: 'All', status: 'active', favoritesOnly: false, hasVideo: false, muscles: [] },
     selectedId: '',
-    muscleBrowserOpen: false
+    muscleBrowserOpen: false,
+    visibleCount: 60
   };
 
   var glossary = [
@@ -275,8 +276,9 @@
     if (!grid || !count || !detail) return;
     count.textContent = found.length + (found.length === 1 ? ' exercise' : ' exercises');
     if (state.selectedId && !found.some(function (item) { return item.id === state.selectedId; })) state.selectedId = '';
+    var visible = found.slice(0, state.visibleCount);
     grid.innerHTML = found.length
-      ? found.map(exerciseCard).join('')
+      ? visible.map(exerciseCard).join('') + (found.length > visible.length ? '<div class="ee-load-more-wrap"><button type="button" class="btn btn-secondary" data-ee-action="load-more">Show more exercises (' + (found.length - visible.length) + ' remaining)</button></div>' : '')
       : '<div class="ee-empty-state"><span>⌕</span><h3>No exercises found</h3><p>Try another search or clear one or more filters.</p><button type="button" class="btn btn-secondary" data-ee-action="clear-filters">Clear filters</button></div>';
     var selected = found.find(function (item) { return item.id === state.selectedId; });
     detail.innerHTML = detailMarkup(selected || null);
@@ -602,10 +604,12 @@
 
   function performAction(action, id) {
     var item = findExercise(id);
+    if (action === 'load-more') { state.visibleCount += 60; resultsMarkup(); return; }
     if (action === 'new') { openEditor(''); return; }
     if (action === 'close-editor') { document.getElementById('modal-root').innerHTML = ''; return; }
     if (action === 'clear-filters') {
       state.filters = { query: '', category: 'All', muscle: 'All', equipment: '', location: 'All', status: 'active', favoritesOnly: false, hasVideo: false, muscles: [] };
+      state.visibleCount = 60;
       paintWorkspace();
       return;
     }
@@ -694,6 +698,7 @@
     if (!target || !target.id) return;
     if (['ee-query', 'ee-equipment'].indexOf(target.id) >= 0) {
       setFilterFromControl(target.id, target.value);
+      state.visibleCount = 60;
       refreshResults();
     }
   }
@@ -703,6 +708,7 @@
     if (!target || !target.id) return;
     if (['ee-category', 'ee-muscle', 'ee-location', 'ee-status', 'ee-favorites', 'ee-video-only'].indexOf(target.id) >= 0) {
       setFilterFromControl(target.id, target.type === 'checkbox' ? target.checked : target.value);
+      state.visibleCount = 60;
       refreshResults();
     }
   }
