@@ -15,6 +15,7 @@ FORMA is a responsive web application for tracking Home, Gym, and Outdoor workou
 - Record workout date, location, session name, start and end times, duration, body weight, notes, exercises, and set-by-set results.
 - Track repetition-based, time-based, and distance-based exercises.
 - Browse the Exercise Encyclopedia with alternative-name search, category, muscle, equipment, location, status, and favorites filters.
+- Explore the detailed front/back interactive muscle illustration adapted from Workout.cool. Its 13 selectable regions work with keyboard controls and the catalog's muscle filters.
 - Explore the front and back muscle browser, exercise details, instructions, coaching cues, variations, and optional video links.
 - Use the built-in training glossary, library legend, and movement guides.
 - Add and edit exercises, mark favorites, and archive or restore entries. Archived exercises are excluded from new workout and routine selection; historical workout and routine snapshots are retained.
@@ -37,6 +38,10 @@ FORMA is a responsive web application for tracking Home, Gym, and Outdoor workou
 - Export and import weekly routines separately in JSON or CSV format.
 
 Calorie values are estimates, not measurements. External-load volume is calculated from logged weight multiplied by repetitions and excludes unweighted exercises.
+
+### Exercise Encyclopedia sample data
+
+FORMA includes selected sample exercise metadata from Workout.cool's `data/sample-exercises.csv`: Barbell Alternating Reverse Lunges, Bench Hops, and added instructions/aliases for the existing Face Pull entry. This sample file contains only three distinct exercises, not the complete 600+ catalogue described by the reference site's promotional material. The front/back anatomy illustration is adapted under the upstream MIT License; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## How FORMA stores data
 
