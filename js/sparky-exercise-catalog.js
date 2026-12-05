@@ -44,7 +44,7 @@
 
   function text(value) { return value == null ? '' : String(value).trim(); }
   function values(value) {
-    var input = Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[,;\\n]/) : [];
+    var input = Array.isArray(value) ? value : typeof value === 'string' ? value.split(/[,;\n]/) : [];
     var seen = Object.create(null);
     return input.map(text).filter(function (item) {
       var key = item.toLowerCase();
