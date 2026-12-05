@@ -64,7 +64,10 @@
   }
 
   function exercises() {
-    var snapshot = currentState();\n    var stored = Array.isArray(snapshot.exercises) ? snapshot.exercises : [];\n    var catalog = window.FORMASparkyCatalog;\n    return catalog && typeof catalog.getAll === 'function' ? catalog.getAll(stored) : stored;
+    var snapshot = currentState();
+    var stored = Array.isArray(snapshot.exercises) ? snapshot.exercises : [];
+    var catalog = window.FORMASparkyCatalog;
+    return catalog && typeof catalog.getAll === 'function' ? catalog.getAll(stored) : stored;
   }
 
   function notify(message) {
@@ -80,7 +83,11 @@
       return false;
     }
     var snapshot = currentState();
-    var storedIds = Object.create(null);\n    (Array.isArray(snapshot.exercises) ? snapshot.exercises : []).forEach(function (item) { if (item && item.id != null) storedIds[String(item.id)] = true; });\n    snapshot.exercises = (Array.isArray(items) ? items : []).filter(function (item) {\n      return item && (storedIds[String(item.id)] || item.custom === true || item.catalogOverride === true);\n    });
+    var storedIds = Object.create(null);
+    (Array.isArray(snapshot.exercises) ? snapshot.exercises : []).forEach(function (item) { if (item && item.id != null) storedIds[String(item.id)] = true; });
+    snapshot.exercises = (Array.isArray(items) ? items : []).filter(function (item) {
+      return item && (storedIds[String(item.id)] || item.custom === true || item.catalogOverride === true);
+    });
     api.applyCloudState(snapshot);
     if (message) notify(message);
     return true;
@@ -220,7 +227,12 @@
     if (!exercise) {
       return '<aside class="ee-detail-panel ee-detail-empty"><div class="ee-empty-icon">✳</div><h3>Explore an exercise</h3><p>Select a movement from the catalog to see its muscles, equipment, tracking method, notes, and available actions.</p></aside>';
     }
-    var media = exercise.media && typeof exercise.media === 'object' ? exercise.media : {};\n    var video = safeVideoUrl(exercise.videoUrl || media.videoUrl);\n    var animation = safeVideoUrl(media.animationUrl);\n    var thumbnail = safeVideoUrl(media.thumbnailUrl);\n    var youtube = safeVideoUrl(exercise.youtubeUrl || media.youtubeUrl);\n    var landscapeVideo = safeVideoUrl(media.videoHorizontalUrl);
+    var media = exercise.media && typeof exercise.media === 'object' ? exercise.media : {};
+    var video = safeVideoUrl(exercise.videoUrl || media.videoUrl);
+    var animation = safeVideoUrl(media.animationUrl);
+    var thumbnail = safeVideoUrl(media.thumbnailUrl);
+    var youtube = safeVideoUrl(exercise.youtubeUrl || media.youtubeUrl);
+    var landscapeVideo = safeVideoUrl(media.videoHorizontalUrl);
     var archived = exercise.status === 'archived';
     var primary = '<span class="ee-muscle-pill primary">' + esc(exercise.muscle) + '</span>';
     var secondary = exercise.secondaryMuscles.length
@@ -397,14 +409,16 @@
       var equipment = document.getElementById('ee-equipment');
       var location = document.getElementById('ee-location');
       var status = document.getElementById('ee-status');
-      var favorites = document.getElementById('ee-favorites');\n      var videoOnly = document.getElementById('ee-video-only');
+      var favorites = document.getElementById('ee-favorites');
+      var videoOnly = document.getElementById('ee-video-only');
       if (query) query.value = state.filters.query;
       if (category) category.value = state.filters.category;
       if (muscle) muscle.value = state.filters.muscle;
       if (equipment) equipment.value = state.filters.equipment;
       if (location) location.value = state.filters.location;
       if (status) status.value = state.filters.status;
-      if (favorites) favorites.checked = state.filters.favoritesOnly;\n      if (videoOnly) videoOnly.checked = state.filters.hasVideo;
+      if (favorites) favorites.checked = state.filters.favoritesOnly;
+      if (videoOnly) videoOnly.checked = state.filters.hasVideo;
       resultsMarkup();
       if (state.tab === 'muscles') loadMuscleMap();
     }
@@ -438,7 +452,8 @@
     } else if (id === 'ee-equipment') state.filters.equipment = value;
     else if (id === 'ee-location') state.filters.location = value;
     else if (id === 'ee-status') state.filters.status = value;
-    else if (id === 'ee-favorites') state.filters.favoritesOnly = Boolean(value);\n    else if (id === 'ee-video-only') state.filters.hasVideo = Boolean(value);
+    else if (id === 'ee-favorites') state.filters.favoritesOnly = Boolean(value);
+    else if (id === 'ee-video-only') state.filters.hasVideo = Boolean(value);
   }
 
   function openEditor(id) {
@@ -497,7 +512,8 @@
   }
 
   function splitValues(value) {
-    return String(value || '').split(/[,;\n]/).map(function (item) { return item.trim(); }).filter(Boolean).filter(function (item, index, all) {
+    return String(value || '').split(/[,;
+]/).map(function (item) { return item.trim(); }).filter(Boolean).filter(function (item, index, all) {
       return all.findIndex(function (other) { return other.toLowerCase() === item.toLowerCase(); }) === index;
     });
   }
@@ -520,7 +536,8 @@
     var videoUrl = String(data.get('videoUrl') || '').trim();
     if (videoUrl && !safeVideoUrl(videoUrl)) { notify('Use a valid http or https video URL.'); return; }
     var previous = all.find(function (item) { return item.id === id; });
-    var item = Object.assign({}, previous || {}, {\n      catalogOverride: Boolean((previous && previous.catalogOverride) || (previous && previous.catalogSource === 'SparkyFitness') || (!previous && id.indexOf('sf-') === 0)),
+    var item = Object.assign({}, previous || {}, {
+      catalogOverride: Boolean((previous && previous.catalogOverride) || (previous && previous.catalogSource === 'SparkyFitness') || (!previous && id.indexOf('sf-') === 0)),
       id: id || ('ex-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8)),
       name: name,
       muscle: String(data.get('muscle') || 'Full body'),
@@ -564,7 +581,9 @@
     var all = exercises();
     var next = all.map(function (item) {
       if (item.id !== id) return item;
-      var updated = updater(Core.normalizeExercise(item));\n      if (updated.catalogSource === 'SparkyFitness' && !updated.custom) updated.catalogOverride = true;\n      return updated;
+      var updated = updater(Core.normalizeExercise(item));
+      if (updated.catalogSource === 'SparkyFitness' && !updated.custom) updated.catalogOverride = true;
+      return updated;
     });
     saveExercises(next, message);
   }
