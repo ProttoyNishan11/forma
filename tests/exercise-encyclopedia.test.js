@@ -141,3 +141,56 @@ test('the app loads the encyclopedia in dependency order and keeps archived item
   assert.match(css, /\.ee-catalog-layout/);
   assert.match(css, /@media\(max-width:760px\)/);
 });
+
+
+test('Workout.cool sample seed merges once and enriches the existing Face Pull entry', () => {
+  const Seed = require('../js/exercise-encyclopedia-seed.js');
+  const existing = [{
+    id: 'ex-16', name: 'Face Pull', muscle: 'Shoulders', equipment: 'Cable machine',
+    location: 'Gym', type: 'Strength', measurement: 'reps', custom: false,
+    instructions: 'My own note should remain.'
+  }];
+  const merged = Seed.merge(existing);
+  assert.equal(merged.length, 3);
+  const facePull = merged.find(item => item.id === 'ex-16');
+  assert.equal(facePull.instructions, 'My own note should remain.');
+  assert.ok(facePull.aliases.includes('Facepulls'));
+  assert.ok(facePull.secondaryMuscles.includes('Forearms'));
+  assert.equal(facePull.movementType, 'Isolation');
+  assert.equal(facePull.equipment, 'Cable machine, rope');
+  assert.ok(merged.some(item => item.id === 'wc-157' && item.name === 'Barbell Alternating Reverse Lunges'));
+  assert.ok(merged.some(item => item.id === 'wc-164' && item.name === 'Bench Hops'));
+  assert.equal(Seed.merge(merged).length, 3);
+});
+
+test('Workout.cool sample seed preserves custom library records and is idempotent', () => {
+  const Seed = require('../js/exercise-encyclopedia-seed.js');
+  const custom = { id: 'my-custom', name: 'My Custom Press', muscle: 'Chest', custom: true };
+  const first = Seed.merge([custom]);
+  const second = Seed.merge(first);
+  assert.equal(first.length, 3);
+  assert.equal(second.length, 3);
+  assert.ok(second.some(item => item.id === custom.id && item.custom === true));
+});
+
+test('the original selectable Workout.cool anatomy map and MIT notice are included', () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync('index.html', 'utf8');
+  const app = fs.readFileSync('js/app.js', 'utf8');
+  const ui = fs.readFileSync('js/exercise-encyclopedia.js', 'utf8');
+  const svg = fs.readFileSync('assets/exercise-muscle-map.svg', 'utf8');
+  const notice = fs.readFileSync('THIRD_PARTY_NOTICES.md', 'utf8');
+  assert.ok(html.indexOf('js/exercise-encyclopedia-seed.js') < html.indexOf('js/app.js'));
+  assert.match(app, /mergeBuiltInExercises\(migrated\.exercises\)/);
+  assert.match(app, /mergeBuiltInExercises\(obj\.exercises\)/);
+  assert.match(app, /mergeBuiltInExercises\(Array\.isArray\(next\.exercises\)/);
+  assert.match(ui, /assets\/exercise-muscle-map\.svg/);
+  assert.match(ui, /document\.importNode\(template, true\)/);
+  assert.match(ui, /event\.key !== 'Enter'/);
+  assert.equal((svg.match(/data-muscle="/g) || []).length, 13);
+  for (const muscle of ['Chest', 'Back', 'Biceps', 'Triceps', 'Shoulders', 'Quadriceps', 'Hamstrings', 'Glutes', 'Calves']) {
+    assert.ok(svg.includes('data-muscle="' + muscle + '"'));
+  }
+  assert.match(notice, /Copyright \(c\) 2023 Mathias Bradiceanu/);
+  assert.match(notice, /MIT License/);
+});
