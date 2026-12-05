@@ -97,7 +97,7 @@ test('video-only filtering and demonstration markup are wired into the Encyclope
   assert.match(ui, /ee-video-only/);
   assert.match(ui, /ee-demo-video/);
   assert.match(ui, /ee-demo-animation/);
-  assert.match(data.filter(item => item.media && item.media.licenseId === 'ymove-free-video').length, /^25$/);
+  assert.equal(data.filter(item => item.media && item.media.licenseId === 'ymove-free-video').length, 25);
   assert.match(core, /f.hasVideo/);
 });
 
