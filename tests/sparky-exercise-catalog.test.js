@@ -113,7 +113,7 @@ test('workout and routine selection use the combined catalog while preserving th
   assert.match(app, /function addExercise(id){const e=exerciseDefinition(id)/);
   assert.match(app, /function addRoutineExercise(){const id=.*const ex=exerciseDefinition(id)/);
   assert.match(app, /let catalog=exerciseDefinition(e.exerciseId)/);
-  assert.match(app, /window.addEventListener('forma:sparky-catalog-ready'/);
+  assert.ok(app.includes("window.addEventListener('forma:sparky-catalog-ready'"));
   assert.match(app, /exerciseCatalog().filter/);
 });
 
