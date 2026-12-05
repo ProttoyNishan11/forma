@@ -137,7 +137,7 @@ test('the app loads the encyclopedia in dependency order and keeps archived item
   assert.match(ui, /Library legend/);
   assert.match(ui, /Movement guides/);
   assert.match(ui, /Alternative names/);
-  assert.match(ui, /Video reference/);
+  assert.match(ui, /Exercise demonstration/);
   assert.match(css, /\.ee-catalog-layout/);
   assert.match(css, /@media\(max-width:760px\)/);
 });

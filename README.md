@@ -16,7 +16,7 @@ FORMA is a responsive web application for tracking Home, Gym, and Outdoor workou
 - Track repetition-based, time-based, and distance-based exercises.
 - Browse the Exercise Encyclopedia with alternative-name search, category, muscle, equipment, location, status, and favorites filters.
 - Explore the detailed front/back interactive muscle illustration adapted from Workout.cool. Its 13 selectable regions work with keyboard controls and the catalog's muscle filters.
-- Explore the front and back muscle browser, exercise details, instructions, coaching cues, variations, and optional video links.
+- Explore the front and back muscle browser, exercise details, difficulty, instructions, coaching cues, variations, and available video or animated demonstrations.
 - Use the built-in training glossary, library legend, and movement guides.
 - Add and edit exercises, mark favorites, and archive or restore entries. Archived exercises are excluded from new workout and routine selection; historical workout and routine snapshots are retained.
 - Create multiple weekly routines, import or export plans, and start a routine in the guided logger.
@@ -39,9 +39,13 @@ FORMA is a responsive web application for tracking Home, Gym, and Outdoor workou
 
 Calorie values are estimates, not measurements. External-load volume is calculated from logged weight multiplied by repetitions and excludes unweighted exercises.
 
-### Exercise Encyclopedia sample data
+### Exercise Encyclopedia catalog and demonstrations
 
-FORMA includes selected sample exercise metadata from Workout.cool's `data/sample-exercises.csv`: Barbell Alternating Reverse Lunges, Bench Hops, and added instructions/aliases for the existing Face Pull entry. This sample file contains only three distinct exercises, not the complete 600+ catalogue described by the reference site's promotional material. The front/back anatomy illustration is adapted under the upstream MIT License; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+FORMA includes a static reference catalog of **1,908 exercises** from the [SparkyFitness Exercise Library](https://github.com/CodeWithCJ/SparkyFitnessExerciseLibrary), with names, alternative names, primary and secondary muscles, equipment, difficulty, instructions, and coaching cues. The catalog is kept separate from personal exercises and Firestore sync. Only a user's explicit favorites or edits to imported entries are stored as personal overrides.
+
+The Encyclopedia keeps FORMA's interactive muscle map and adds a built-in MP4 player, animated WebP previews, thumbnails, media attribution, and a **Video demonstrations only** filter. In the supplied archive, 39 folders contain media; three folders are not part of the canonical export, so media is attached only to verified catalog records. The imported catalog currently includes 36 matching video demonstrations and 35 animated previews. Media is referenced from the upstream repository rather than copied into this repository.
+
+FORMA also retains the selected Workout.cool sample records: Barbell Alternating Reverse Lunges, Bench Hops, and added instructions/aliases for the existing Face Pull entry. Existing exercise IDs, custom exercises, workout snapshots, and routine snapshots are preserved. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the permission note and upstream/third-party license terms.
 
 ## How FORMA stores data
 
@@ -147,7 +151,7 @@ python -m unittest discover -s tests -v
 Run the JavaScript tests with Node.js:
 
 ```bash
-node --test tests/analytics.test.js tests/feature-suite.test.js
+node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js tests/sparky-exercise-catalog.test.js
 ```
 
 Run JavaScript syntax checks:

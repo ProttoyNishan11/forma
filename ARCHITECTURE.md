@@ -10,6 +10,7 @@ FORMA is a browser-based application with a vanilla JavaScript frontend. It can 
 index.html
   ├── css/styles.css
   ├── js/analytics.js
+  ├── js/sparky-exercise-catalog.js
   ├── js/app.js
   ├── js/exercise-encyclopedia-core.js
   ├── js/exercise-encyclopedia.js
@@ -17,9 +18,10 @@ index.html
   └── js/cloud-sync.js (ES module)
 ```
 
-- `app.js` owns the main UI, workout state, navigation, logging, routines, history, reports, and browser persistence.
+- `sparky-exercise-catalog.js` loads the static 1,908-record reference dataset and merges matching names, source IDs, media, and user overrides at display time. It does not add the full reference catalog to persistent app state.
+- `app.js` owns the main UI, workout state, navigation, logging, routines, history, reports, and browser persistence. Logger and routine pickers resolve exercise definitions from the combined catalog while saved workouts continue to store their own exercise snapshots.
 - `exercise-encyclopedia-core.js` provides compatible exercise metadata normalization, catalog filtering, and safe-deletion checks.
-- `exercise-encyclopedia.js` adds the searchable Exercise Encyclopedia, optional muscle browser, detail/editor panels, favorites, archive/restore actions, glossary, legend, and movement guides. It persists optional exercise metadata through the existing cloud bridge.
+- `exercise-encyclopedia.js` adds the searchable Exercise Encyclopedia, optional muscle browser, detail/editor panels, favorites, archive/restore actions, glossary, legend, and movement guides. It renders integrated MP4 demonstrations, optional animated previews, credited media links, and the video-only filter. Personal catalog overrides are persisted through the existing cloud bridge.
 - `exercise-encyclopedia-seed.js` idempotently merges three selected Workout.cool sample records into the existing catalog, enriching the original Face Pull entry without overwriting existing user notes or custom exercise data.
 - `assets/exercise-muscle-map.svg` contains the adapted interactive front/back anatomy illustration. The Encyclopedia loads it as inline SVG so individual muscle groups can be clicked or keyboard-selected.
 - `analytics.js` calculates range- and location-based training metrics from saved session data.
@@ -32,12 +34,14 @@ The frontend state is stored under the browser local-storage key `forma-fitness-
 
 ## 5. Exercise encyclopedia and compatibility
 
-The Exercise Encyclopedia extends the existing `exercises` array instead of introducing a second catalog. Existing fields (`id`, `name`, `muscle`, `equipment`, `location`, `type`, `measurement`, and `custom`) remain supported. Optional metadata includes `category`, `secondaryMuscles`, `aliases`, `movementType`, `instructions`, `coachingCues`, `commonMistakes`, `regressions`, `progressions`, `videoUrl`, `favorite`, and `status`.
+The Exercise Encyclopedia extends the existing `exercises` array instead of introducing a second catalog. Existing fields (`id`, `name`, `muscle`, `equipment`, `location`, `type`, `measurement`, and `custom`) remain supported. Optional metadata includes `category`, `secondaryMuscles`, `aliases`, `movementType`, `difficulty`, `instructions`, `coachingCues`, `commonMistakes`, `regressions`, `progressions`, `videoUrl`, `media`, `favorite`, and `status`. SparkyFitness source IDs use the `sf-*` namespace; where a source name matches an existing FORMA exercise, the existing FORMA ID is used for logging and the SparkyFitness source ID is retained as reference metadata.
 
 Legacy entries are interpreted at display time: `Strength` maps to Strength & Resistance, `Cardio` maps to Cardio & Conditioning, and `Stretching` maps to Mobility & Flexibility. Their original `type` and `muscle` values are not rewritten during migration. Archived entries remain in the catalog and synchronized state, but are excluded from normal exercise and routine pickers. Saved workout entries and existing routine snapshots remain intact. Permanent deletion is restricted to archived custom exercises with no workout, draft, or routine references.
 
 
-The Workout.cool sample CSV contains three distinct sample entries, so it is used only to enrich Face Pull and add Barbell Alternating Reverse Lunges and Bench Hops. It is not imported as a complete exercise database. The anatomy SVG and sample metadata are attributed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) under the upstream MIT License.
+The SparkyFitness reference data lives in `assets/sparky-exercises.json` and is loaded by `js/sparky-exercise-catalog.js`. The static file is read-only. Favorites, archives, and edits are saved only as user overrides in the existing `exercises` array, so the 1,908 reference records are not written to local storage, SQLite snapshots, or Firestore. The 36 media-backed canonical records reference upstream MP4, WebP, and thumbnail assets; the three media folders absent from the canonical export are not imported. Your Move videos carry per-exercise attribution, and all upstream license/third-party terms are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The Workout.cool sample CSV contains three distinct sample entries, so it is used only to enrich Face Pull and add Barbell Alternating Reverse Lunges and Bench Hops. The anatomy SVG and sample metadata remain attributed under the upstream MIT License.
 
 ## 2. Runtime modes
 

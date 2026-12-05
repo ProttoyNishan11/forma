@@ -522,3 +522,23 @@ button,
 .ee-muscle-group.is-selected{fill:#1686c1}
 @media(max-width:760px){.ee-anatomy-card{padding:10px}.ee-anatomy-map{max-width:100%}.ee-anatomy-svg{max-height:none}.ee-muscle-index{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ee-map-pulse{animation:none}}
+
+
+/* SparkyFitness exercise catalog demonstrations */
+.ee-demo-section{display:grid;gap:12px}
+.ee-demo-video,.ee-demo-image,.ee-demo-animation{display:block;width:100%;max-height:520px;object-fit:contain;background:#080d12;border:1px solid var(--border,#26313a);border-radius:12px}
+.ee-demo-video{aspect-ratio:16/9}
+.ee-demo-image{max-height:360px}
+.ee-animation-details{border:1px solid var(--border,#26313a);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.ee-animation-details summary{cursor:pointer;color:var(--text,#e8eef3);font-size:12px;font-weight:700}
+.ee-demo-animation{margin-top:10px;max-height:420px}
+.ee-media-credit{margin:0;color:var(--muted,#91a0ad);font-size:11px}
+.ee-media-credit a{color:var(--accent,#63b3ea);text-decoration:none}
+.ee-media-credit a:hover{text-decoration:underline}
+.ee-video-available{color:var(--accent,#63b3ea);font-weight:700}
+.ee-filter-footer{flex-wrap:wrap}
+@media(max-width:760px){
+  .ee-demo-video{max-height:380px;aspect-ratio:9/16}
+  .ee-demo-image{max-height:300px}
+  .ee-demo-animation{max-height:340px}
+}
