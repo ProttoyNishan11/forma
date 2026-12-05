@@ -166,29 +166,21 @@
 
   function muscleBrowserMarkup() {
     return '<section class="ee-muscle-browser">' +
-      '<div class="ee-panel-heading"><div><h3>Choose your training focus</h3><p>Select one or more muscle groups. Select them again to remove them.</p></div>' +
+      '<div class="ee-panel-heading"><div><h3>Choose your training focus</h3><p>Click a muscle on the anatomy map or use the accessible muscle labels below. You can select more than one.</p></div>' +
       '<button type="button" class="btn btn-ghost btn-small" data-ee-action="clear-muscles">Clear selection</button></div>' +
-      '<div class="ee-body-panels">' +
-        '<section class="ee-body-card"><div class="ee-body-title"><strong>Front of body</strong><span>Anterior</span></div>' +
-          '<div class="ee-body-figure ee-front-figure" role="group" aria-label="Front body muscle selector"><span class="ee-figure-head"></span><span class="ee-figure-torso"></span><span class="ee-figure-arm left"></span><span class="ee-figure-arm right"></span><span class="ee-figure-leg left"></span><span class="ee-figure-leg right"></span>' +
-            '<button type="button" class="ee-figure-target target-shoulders" data-ee-action="muscle" data-muscle="Shoulders" aria-pressed="' + (state.filters.muscles.indexOf('Shoulders') >= 0 || state.filters.muscle === 'Shoulders') + '">Shoulders</button>' +
-            '<button type="button" class="ee-figure-target target-chest" data-ee-action="muscle" data-muscle="Chest" aria-pressed="' + (state.filters.muscles.indexOf('Chest') >= 0 || state.filters.muscle === 'Chest') + '">Chest</button>' +
-            '<button type="button" class="ee-figure-target target-abs" data-ee-action="muscle" data-muscle="Abs" aria-pressed="' + (state.filters.muscles.indexOf('Abs') >= 0 || state.filters.muscle === 'Abs') + '">Abs</button>' +
-            '<button type="button" class="ee-figure-target target-quads" data-ee-action="muscle" data-muscle="Quadriceps" aria-pressed="' + (state.filters.muscles.indexOf('Quadriceps') >= 0 || state.filters.muscle === 'Quadriceps') + '">Quads</button></div>' +
-          '<div class="ee-muscle-chips">' + frontMuscles.map(muscleChip).join('') + '</div></section>' +
-        '<section class="ee-body-card"><div class="ee-body-title"><strong>Back of body</strong><span>Posterior</span></div>' +
-          '<div class="ee-body-figure ee-back-figure" role="group" aria-label="Back body muscle selector"><span class="ee-figure-head"></span><span class="ee-figure-torso"></span><span class="ee-figure-arm left"></span><span class="ee-figure-arm right"></span><span class="ee-figure-leg left"></span><span class="ee-figure-leg right"></span>' +
-            '<button type="button" class="ee-figure-target target-traps" data-ee-action="muscle" data-muscle="Traps" aria-pressed="' + (state.filters.muscles.indexOf('Traps') >= 0 || state.filters.muscle === 'Traps') + '">Traps</button>' +
-            '<button type="button" class="ee-figure-target target-back" data-ee-action="muscle" data-muscle="Back" aria-pressed="' + (state.filters.muscles.indexOf('Back') >= 0 || state.filters.muscle === 'Back') + '">Back</button>' +
-            '<button type="button" class="ee-figure-target target-glutes" data-ee-action="muscle" data-muscle="Glutes" aria-pressed="' + (state.filters.muscles.indexOf('Glutes') >= 0 || state.filters.muscle === 'Glutes') + '">Glutes</button>' +
-            '<button type="button" class="ee-figure-target target-hamstrings" data-ee-action="muscle" data-muscle="Hamstrings" aria-pressed="' + (state.filters.muscles.indexOf('Hamstrings') >= 0 || state.filters.muscle === 'Hamstrings') + '">Hamstrings</button></div>' +
-          '<div class="ee-muscle-chips">' + backMuscles.map(muscleChip).join('') + '</div></section>' +
+      '<div class="ee-anatomy-card"><div class="ee-body-title"><strong>Interactive muscle map</strong><span>Front and back · Select a highlighted region</span></div>' +
+        '<div id="ee-anatomy-map" class="ee-anatomy-map" aria-live="polite"><div class="ee-map-loading"><span class="ee-map-pulse"></span>Loading anatomy illustration…</div></div>' +
+        '<div class="ee-map-caption">Select a muscle region to filter the exercise catalog. Use Tab and Enter or Space to operate the map with a keyboard.</div></div>' +
+      '<div class="ee-muscle-index">' +
+        '<section class="ee-muscle-index-group"><h4>Front view</h4><div class="ee-muscle-chips">' + frontMuscles.map(muscleChip).join('') + '</div></section>' +
+        '<section class="ee-muscle-index-group"><h4>Back view</h4><div class="ee-muscle-chips">' + backMuscles.map(muscleChip).join('') + '</div></section>' +
       '</div>' +
       '<div class="ee-selection-note">' + (state.filters.muscles.length
         ? '<strong>' + state.filters.muscles.length + ' selected:</strong> ' + esc(state.filters.muscles.join(', '))
         : 'No muscle groups selected yet. The full catalog is available below.') + '</div>' +
     '</section>';
   }
+
 
   function filtersMarkup() {
     var f = state.filters;
@@ -325,6 +317,71 @@
       }).join('') + '</div>';
   }
 
+  var muscleMapPromise = null;
+
+  function syncMuscleMap() {
+    var host = document.getElementById('ee-anatomy-map');
+    if (!host) return;
+    host.querySelectorAll('.muscle-group[data-muscle]').forEach(function (group) {
+      var muscle = group.getAttribute('data-muscle');
+      var selected = state.filters.muscles.indexOf(muscle) >= 0 || state.filters.muscle === muscle;
+      group.classList.toggle('is-selected', selected);
+      group.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  }
+
+  function loadMuscleMap() {
+    var host = document.getElementById('ee-anatomy-map');
+    if (!host || host.dataset.loaded === 'true' || host.dataset.loading === 'true') {
+      syncMuscleMap();
+      return;
+    }
+    host.dataset.loading = 'true';
+    if (!muscleMapPromise) {
+      var assetUrl = new URL('assets/exercise-muscle-map.svg', document.baseURI).toString();
+      muscleMapPromise = fetch(assetUrl).then(function (response) {
+        if (!response.ok) throw new Error('Anatomy illustration could not be loaded.');
+        return response.text();
+      }).then(function (markup) {
+        var parsed = new DOMParser().parseFromString(markup, 'image/svg+xml');
+        if (parsed.querySelector('parsererror') || !parsed.documentElement || parsed.documentElement.localName !== 'svg') {
+          throw new Error('Anatomy illustration is not valid SVG.');
+        }
+        return parsed.documentElement;
+      });
+    }
+    muscleMapPromise.then(function (template) {
+      var currentHost = document.getElementById('ee-anatomy-map');
+      if (!currentHost) return;
+      var svg = document.importNode(template, true);
+      svg.setAttribute('class', 'ee-anatomy-svg');
+      svg.querySelectorAll('.muscle-group[data-muscle]').forEach(function (group) {
+        group.setAttribute('tabindex', '0');
+        group.setAttribute('role', 'button');
+        group.setAttribute('aria-label', 'Select ' + group.getAttribute('data-muscle'));
+      });
+      currentHost.innerHTML = '';
+      currentHost.appendChild(svg);
+      currentHost.dataset.loaded = 'true';
+      currentHost.dataset.loading = 'false';
+      syncMuscleMap();
+    }).catch(function () {
+      var currentHost = document.getElementById('ee-anatomy-map');
+      if (!currentHost) return;
+      currentHost.dataset.loading = 'false';
+      currentHost.innerHTML = '<div class="ee-map-fallback">The anatomy illustration could not be loaded. Use the muscle labels below to browse the catalog.</div>';
+    });
+  }
+
+  function toggleMuscle(muscle) {
+    if (!muscle) return;
+    var index = state.filters.muscles.indexOf(muscle);
+    if (index >= 0) state.filters.muscles.splice(index, 1);
+    else state.filters.muscles.push(muscle);
+    state.filters.muscle = 'All';
+    paintWorkspace();
+  }
+
   function paintWorkspace() {
     var host = document.getElementById('ee-workspace');
     if (!host) return;
@@ -349,6 +406,7 @@
       if (status) status.value = state.filters.status;
       if (favorites) favorites.checked = state.filters.favoritesOnly;
       resultsMarkup();
+      if (state.tab === 'muscles') loadMuscleMap();
     }
   }
 
@@ -368,6 +426,7 @@
   function refreshResults() {
     resultsMarkup();
     refreshSummary();
+    syncMuscleMap();
   }
 
   function setFilterFromControl(id, value) {
@@ -582,6 +641,12 @@
   var eventTargetTab = 'exercises';
 
   function handleClick(event) {
+    var muscleGroup = event.target.closest('.muscle-group[data-muscle]');
+    if (muscleGroup) {
+      event.preventDefault();
+      toggleMuscle(muscleGroup.getAttribute('data-muscle'));
+      return;
+    }
     var button = event.target.closest('[data-ee-action]');
     if (!button) return;
     event.preventDefault();
@@ -593,16 +658,18 @@
       return;
     }
     if (action === 'muscle') {
-      var muscle = button.dataset.muscle;
-      var index = state.filters.muscles.indexOf(muscle);
-      if (index >= 0) state.filters.muscles.splice(index, 1);
-      else state.filters.muscles.push(muscle);
-      state.filters.muscle = 'All';
-      paintWorkspace();
+      toggleMuscle(button.dataset.muscle);
       return;
     }
     performAction(action, id);
   }
+
+  document.addEventListener('keydown', function (event) {
+    var group = event.target.closest && event.target.closest('.muscle-group[data-muscle]');
+    if (!group || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    toggleMuscle(group.getAttribute('data-muscle'));
+  });
 
   function handleInput(event) {
     var target = event.target;
