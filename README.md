@@ -151,7 +151,7 @@ python -m unittest discover -s tests -v
 Run the JavaScript tests with Node.js:
 
 ```bash
-node --test tests/analytics.test.js tests/feature-suite.test.js
+node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js tests/sparky-exercise-catalog.test.js
 ```
 
 Run JavaScript syntax checks:
