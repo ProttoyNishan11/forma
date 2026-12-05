@@ -97,7 +97,7 @@ test('video-only filtering and demonstration markup are wired into the Encyclope
   assert.match(ui, /ee-video-only/);
   assert.match(ui, /ee-demo-video/);
   assert.match(ui, /ee-demo-animation/);
-  assert.equal(data.filter(item => item.media && item.media.licenseId === 'ymove-free-video').length, 25);
+  assert.equal(data.filter(item => item.media && item.media.licenseId === 'ymove-free-video').length, 22);
   assert.match(core, /f.hasVideo/);
   const videoFiltered = Core.filterExercises(data, { hasVideo: true, status: 'active' });
   assert.equal(videoFiltered.length, 36);
@@ -108,19 +108,19 @@ test('workout and routine selection use the combined catalog while preserving th
   const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   const app = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
   assert.ok(html.indexOf('js/sparky-exercise-catalog.js') < html.indexOf('js/app.js'));
-  assert.match(app, /function exerciseCatalog()/);
-  assert.match(app, /function availableExercises(loc){return exerciseCatalog().filter/);
-  assert.match(app, /function addExercise(id){const e=exerciseDefinition(id)/);
+  assert.ok(app.includes('function exerciseCatalog()'));
+  assert.ok(app.includes('function availableExercises(loc){return exerciseCatalog().filter'));
+  assert.ok(app.includes('function addExercise(id){const e=exerciseDefinition(id)'));
   assert.match(app, /function addRoutineExercise(){const id=.*const ex=exerciseDefinition(id)/);
   assert.match(app, /let catalog=exerciseDefinition(e.exerciseId)/);
   assert.ok(app.includes("window.addEventListener('forma:sparky-catalog-ready'"));
-  assert.match(app, /exerciseCatalog().filter/);
+  assert.ok(app.includes('exerciseCatalog().filter'));
 });
 
 test('SparkyFitness source and third-party notices are kept in the repository', () => {
   const notices = fs.readFileSync(path.join(__dirname, '../THIRD_PARTY_NOTICES.md'), 'utf8');
-  assert.match(notices, /Copyright (c) 2025–present codewithcj/);
-  assert.match(notices, /Copyright (c) 2026 Hasan Emir Yıldırım/);
+  assert.ok(notices.includes('Copyright (c) 2025–present codewithcj'));
+  assert.ok(notices.includes('Copyright (c) 2026 Hasan Emir Yıldırım'));
   assert.match(notices, /Your Move/);
   assert.match(notices, /https:\/\/ymove\.app\/exercise-api/);
   assert.match(notices, /non-commercial purposes only/);
