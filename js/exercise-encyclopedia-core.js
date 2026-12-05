@@ -50,6 +50,7 @@
       movementType: text(source.movementType),
       instructions: text(source.instructions),
       coachingCues: text(source.coachingCues),
+      difficulty: text(source.difficulty),
       commonMistakes: text(source.commonMistakes),
       regressions: text(source.regressions),
       progressions: text(source.progressions),
@@ -98,6 +99,7 @@
     return (Array.isArray(exercises) ? exercises : []).map(normalizeExercise).filter(function (exercise) {
       if (status !== 'all' && exercise.status !== status) return false;
       if (f.favoritesOnly && !exercise.favorite) return false;
+      if (f.hasVideo && !(exercise.videoUrl || exercise.youtubeUrl || (exercise.media && (exercise.media.videoUrl || exercise.media.youtubeUrl)))) return false;
       if (category && category !== 'All' && exercise.category !== category) return false;
       if (!matchesLocation(exercise.location, f.location)) return false;
       if (equipment && !exercise.equipment.toLowerCase().includes(equipment)) return false;
@@ -107,7 +109,7 @@
       if (query) {
         var searchable = [
           exercise.name, exercise.muscle, exercise.equipment, exercise.type,
-          exercise.category, exercise.location, exercise.movementType
+          exercise.category, exercise.location, exercise.movementType, exercise.difficulty
         ].concat(exercise.aliases, exercise.secondaryMuscles).join(' ').toLowerCase();
         if (!searchable.includes(query)) return false;
       }
