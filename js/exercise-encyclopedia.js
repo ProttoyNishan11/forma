@@ -512,8 +512,7 @@
   }
 
   function splitValues(value) {
-    return String(value || '').split(/[,;
-]/).map(function (item) { return item.trim(); }).filter(Boolean).filter(function (item, index, all) {
+    return String(value || '').split(/[,;\n]/).map(function (item) { return item.trim(); }).filter(Boolean).filter(function (item, index, all) {
       return all.findIndex(function (other) { return other.toLowerCase() === item.toLowerCase(); }) === index;
     });
   }
