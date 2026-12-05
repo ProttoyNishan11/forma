@@ -504,3 +504,21 @@ button,
 .ee-figure-target.target-back{top:44px;left:calc(50% - 15px)}
 .ee-figure-target.target-glutes{top:63px;left:calc(50% - 17px)}
 .ee-figure-target.target-hamstrings{top:83px;left:calc(50% - 25px)}
+
+
+/* Workout.cool anatomy asset integrated into the FORMA muscle browser */
+.ee-anatomy-card{border:1px solid #2b4054;border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#1c3850 0%,transparent 62%),linear-gradient(145deg,#142438,#101b29);padding:14px;overflow:hidden}
+.ee-anatomy-map{width:100%;max-width:780px;margin:8px auto 0;min-height:100px;display:flex;align-items:center;justify-content:center}
+.ee-anatomy-svg{width:100%;height:auto;max-height:570px;display:block;overflow:visible}
+.ee-map-loading{display:flex;align-items:center;justify-content:center;gap:9px;color:#8fa9bd;font-size:11px;min-height:80px}
+.ee-map-pulse{height:8px;width:8px;border-radius:50%;background:#70d5ef;box-shadow:0 0 0 5px #70d5ef22;animation:ee-map-pulse 1.3s ease-in-out infinite}
+@keyframes ee-map-pulse{50%{opacity:.35;box-shadow:0 0 0 9px #70d5ef0a}}
+.ee-map-caption{font-size:9px;line-height:1.55;text-align:center;color:#829aae;margin:4px 0 0}
+.ee-map-fallback{max-width:460px;padding:15px;text-align:center;color:#d7e4ee;background:#17283a;border:1px dashed #42617d;border-radius:10px;font-size:10px;line-height:1.6}
+.ee-muscle-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ee-muscle-index-group{min-width:0;border:1px solid #293e52;border-radius:12px;background:#111f2e;padding:11px}
+.ee-muscle-index-group h4{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#9bb5c8;margin:0 0 9px}
+.ee-muscle-index-group .ee-muscle-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ee-muscle-group.is-selected{fill:#1686c1}
+@media(max-width:760px){.ee-anatomy-card{padding:10px}.ee-anatomy-map{max-width:100%}.ee-anatomy-svg{max-height:none}.ee-muscle-index{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ee-map-pulse{animation:none}}
