@@ -36,7 +36,7 @@
 
   var frontMuscles = ['Chest', 'Shoulders', 'Biceps', 'Forearms', 'Abs', 'Obliques', 'Legs', 'Quadriceps', 'Adductors', 'Abductors', 'Hip Flexors', 'Calves'];
   var backMuscles = ['Back', 'Lats', 'Traps', 'Shoulders', 'Triceps', 'Forearms', 'Glutes', 'Hamstrings', 'Calves'];
-  var allMuscles = ['Chest', 'Back', 'Lats', 'Traps', 'Shoulders', 'Biceps', 'Triceps', 'Forearms', 'Legs', 'Quadriceps', 'Hamstrings', 'Glutes', 'Calves', 'Abs', 'Abdominals', 'Obliques', 'Adductors', 'Abductors', 'Hip Flexors', 'Full body', 'Cardio', 'Stretching'];
+  var allMuscles = ['Chest', 'Back', 'Upper Back', 'Middle Back', 'Lower Back', 'Lats', 'Traps', 'Shoulders', 'Biceps', 'Triceps', 'Forearms', 'Neck', 'Legs', 'Quadriceps', 'Hamstrings', 'Glutes', 'Calves', 'Abs', 'Abdominals', 'Obliques', 'Adductors', 'Abductors', 'Hip Flexors', 'Full body', 'Cardio', 'Stretching'];
   var categories = Core.CATEGORIES;
   var measurements = [
     ['reps', 'Reps + load (kg)'],
