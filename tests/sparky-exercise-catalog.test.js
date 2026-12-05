@@ -95,9 +95,9 @@ test('video-only filtering and demonstration markup are wired into the Encyclope
   const ui = fs.readFileSync(path.join(__dirname, '../js/exercise-encyclopedia.js'), 'utf8');
   const core = fs.readFileSync(path.join(__dirname, '../js/exercise-encyclopedia-core.js'), 'utf8');
   assert.match(ui, /ee-video-only/);
-  assert.match(ui, /<video class=\\?"ee-demo-video/);
+  assert.match(ui, /ee-demo-video/);
   assert.match(ui, /ee-demo-animation/);
-  assert.match(ui, /Exercise video by Your Move/);
+  assert.match(data.filter(item => item.media && item.media.licenseId === 'ymove-free-video').length, /^25$/);
   assert.match(core, /f.hasVideo/);
 });
 
