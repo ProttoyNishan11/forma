@@ -47,13 +47,23 @@ The Encyclopedia keeps FORMA's interactive muscle map and adds a built-in MP4 pl
 
 FORMA also retains the selected Workout.cool sample records: Barbell Alternating Reverse Lunges, Bench Hops, and added instructions/aliases for the existing Face Pull entry. Existing exercise IDs, custom exercises, workout snapshots, and routine snapshots are preserved. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the permission note and upstream/third-party license terms.
 
+## Install FORMA and use it offline
+
+FORMA can be installed as a web app without an app-store account or subscription.
+
+- **iPhone:** Open the live site in Safari, tap **Share**, choose **Add to Home Screen**, then tap **Add**.
+- **Android:** Open the live site in Chrome, open the browser menu, and choose **Install app** or **Add to Home screen**.
+- **Desktop:** In a supported browser, use its install control in the address bar or browser menu.
+
+After the first successful online load, FORMA caches its app shell and exercise reference catalog. The workout interface can then reopen offline, and new records remain in that browser's local storage until the internet connection returns. Firebase cloud synchronization still requires an internet connection. Offline caching is not a replacement for regular JSON backups.
+
 ## How FORMA stores data
 
 FORMA supports two ways to run the application.
 
 | Mode | Where it runs | Storage |
 | --- | --- | --- |
-| Published website | GitHub Pages | Browser storage, with optional Firebase Authentication and Cloud Firestore synchronization |
+| Published website | GitHub Pages | Installable PWA, offline app-shell cache, browser storage, and optional Firebase Authentication and Cloud Firestore synchronization |
 | Local development | Python server on your computer | SQLite database plus a browser cache; optional Firebase sync can also be enabled |
 
 The published GitHub Pages site is a static website. GitHub Pages does not run the Python server or provide a SQLite database. When using the published site, data is stored in that browser until cloud sync is configured and you sign in. Use the same Google account on each device to synchronize records.
