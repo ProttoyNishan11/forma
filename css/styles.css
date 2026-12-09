@@ -542,3 +542,23 @@ button,
   .ee-demo-image{max-height:300px}
   .ee-demo-animation{max-height:340px}
 }
+
+
+/* Mobile header and live sync-state refinements */
+.forma-global-sync{min-width:0}
+.forma-global-sync[data-state="online"] i{background:#63c99c}
+.forma-global-sync[data-state="syncing"] i{background:#84cef4;box-shadow:0 0 10px #84cef466;animation:forma-sync-pulse 1.5s ease-in-out infinite}
+.forma-global-sync[data-state="offline"] i{background:#ffb86b;box-shadow:0 0 9px #ffb86b55}
+.forma-global-sync[data-state="error"] i{background:#ff777d;box-shadow:0 0 9px #ff777d55}
+.forma-global-sync[data-state="idle"] i{background:#8795a2;box-shadow:none}
+@keyframes forma-sync-pulse{50%{opacity:.45;transform:scale(.82)}}
+.mobile-nav{scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.mobile-nav::-webkit-scrollbar{display:none}
+@media(max-width:420px){
+  .top-actions{width:100%;margin-left:0;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+  .top-actions .forma-global-sync{flex:0 1 auto;max-width:min(11rem,calc(100vw - 156px))}
+  .top-actions .forma-global-sync>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .top-actions .icon-button{flex:0 0 42px}
+  .top-actions>.btn{flex:0 1 auto}
+}
+@media(prefers-reduced-motion:reduce){.forma-global-sync[data-state="syncing"] i{animation:none}}
