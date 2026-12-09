@@ -31,6 +31,12 @@ test('service worker precaches the app shell and removes only older FORMA caches
   assert.match(worker, /self\.clients\.claim\(\)/);
 });
 
+test('asset refresh extends the service-worker event synchronously', () => {
+  assert.match(worker, /function staleWhileRevalidate\(request, event\)/);
+  assert.match(worker, /event\.waitUntil\(refresh\.then\(\(\) => undefined\)\)/);
+  assert.match(worker, /cachePromise[\s\S]*?event\.waitUntil/);
+});
+
 test('service worker does not cache cross-origin or local API data', () => {
   assert.match(worker, /url\.origin === scopeUrl\.origin/);
   assert.match(worker, /url\.pathname\.includes\('\/api\/'\)/);
