@@ -191,3 +191,9 @@ node --input-type=module --check < js/cloud-sync.js
 ```
 
 The test suite includes backend persistence and validation tests, frontend time and membership calculations, cloud-sync wiring/security checks, analytics calculations, and feature-suite integration checks. These automated checks do not replace manual testing in the target browsers and devices.
+
+## 9. Installability and offline app shell
+
+The GitHub Pages frontend is installable through `manifest.webmanifest`. The service worker in `sw.js` caches the same-origin application shell and static exercise reference catalog after installation. App navigation uses a network-first strategy with a cached `index.html` fallback; same-origin static assets use a cache-first response with background refresh.
+
+The worker deliberately ignores requests outside the FORMA deployment scope, cross-origin Firebase/CDN requests, and local `/api/` requests. It does not cache workout records or Firestore responses. Workout data remains in the existing browser storage and Firestore flows, so an offline session can be recorded locally and synchronized when connectivity returns. Users should continue to keep JSON backups.
