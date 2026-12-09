@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f568a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FORMA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/forma-icon.svg">
 <meta name="description" content="FORMA is a personal fitness tracker for logging workouts, planning training, reviewing progress, and understanding your fitness history.">
 <link rel="canonical" href="https://prottoynishan11.github.io/forma/">
 
@@ -28,7 +34,7 @@
 <aside class="sidebar">
   <div class="brand"><div class="brand-mark">ƒ</div><div><div class="brand-name">FORMA</div><div class="brand-sub">PERSONAL PERFORMANCE</div></div></div>
   <div class="nav-label">Workspace</div>
-  <nav class="nav" id="side-nav">
+  <nav class="nav" id="side-nav" aria-label="Workspace navigation">
     <button class="active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
     <button data-page="log"><span class="nav-icon">＋</span>Log a workout</button>
     <button data-page="schedule"><span class="nav-icon">▦</span>Workout schedule</button>
@@ -47,7 +53,7 @@
 <div id="main-content"></div>
 </main>
 </div>
-<nav class="mobile-nav" id="mobile-nav"><button class="active" data-page="dashboard"><span>▦</span><span>Home</span></button><button data-page="log"><span>＋</span><span>Log</span></button><button data-page="schedule"><span>▦</span><span>Plan</span></button><button data-page="history"><span>◷</span><span>History</span></button><button data-page="library"><span>⌘</span><span>Exercises</span></button><button data-page="progress"><span>⌁</span><span>Progress</span></button><button data-page="analytics"><span>◫</span><span>Analytics</span></button><button data-page="reports"><span>▤</span><span>Reports</span></button></nav>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Primary navigation"><button class="active" data-page="dashboard"><span>▦</span><span>Home</span></button><button data-page="log"><span>＋</span><span>Log</span></button><button data-page="schedule"><span>▦</span><span>Plan</span></button><button data-page="history"><span>◷</span><span>History</span></button><button data-page="library"><span>⌘</span><span>Exercises</span></button><button data-page="progress"><span>⌁</span><span>Progress</span></button><button data-page="analytics"><span>◫</span><span>Analytics</span></button><button data-page="reports"><span>▤</span><span>Reports</span></button></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div id="modal-root"></div>
 <script src="js/analytics.js"></script>
 <script src="js/exercise-encyclopedia-seed.js"></script>
@@ -57,5 +63,14 @@
 <script src="js/exercise-encyclopedia.js"></script>
 <script src="js/feature-suite.js"></script>
 <script type="module" src="js/cloud-sync.js"></script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (error) {
+      console.warn('FORMA offline support could not be initialized.', error);
+    });
+  });
+}
+</script>
 </body>
 </html>

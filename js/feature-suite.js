@@ -28,7 +28,16 @@ if(!document.getElementById('forma-rest-launch')){var b=document.createElement('
 if(!document.getElementById('forma-rest-panel')){var p=document.createElement('section');p.id='forma-rest-panel';p.className='forma-rest-panel';p.hidden=true;p.innerHTML='<div class="forma-rest-head"><b>Rest timer</b><button id="fr-close">×</button></div><div id="fr-time" class="forma-rest-time">01:30</div><div class="forma-rest-presets"><button data-sec="30">30s</button><button data-sec="60">60s</button><button data-sec="90">90s</button><button data-sec="120">2m</button><button data-sec="180">3m</button></div><div class="forma-rest-actions"><button id="fr-start">Start</button><button id="fr-reset">Reset</button></div><p id="fr-note">Choose a rest interval.</p>';document.body.appendChild(p);
 p.addEventListener('click',function(e){if(e.target.dataset.sec){stop();left=Number(e.target.dataset.sec);paint()}});document.getElementById('fr-close').onclick=function(){stop();p.hidden=true};document.getElementById('fr-start').onclick=function(){timer?stop():start()};document.getElementById('fr-reset').onclick=function(){stop();left=90;paint()}}
 }
-function syncLabel(label){var n=document.getElementById('forma-global-sync');if(n)n.innerHTML='<i></i><span>'+esc(label)+'</span>'+(last?'<small>Last synced '+new Date(last).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>':'')}
+function syncLabel(label){
+var n=document.getElementById('forma-global-sync');
+if(!n)return;
+var value=String(label||'Unknown'),key=value.toLowerCase();
+var state=/error|mismatch|setup required|sign-in/.test(key)?'error':/offline/.test(key)?'offline':/syncing|connecting|checking/.test(key)?'syncing':/synced|online/.test(key)?'online':'idle';
+var parsed=Date.parse(last),time=Number.isFinite(parsed)?new Date(parsed).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+n.dataset.state=state;
+n.setAttribute('aria-label',value+(time?', last synced '+time:''));
+n.innerHTML='<i aria-hidden="true"></i><span>'+esc(value)+'</span>'+(time?'<small>Last synced '+time+'</small>':'');
+}
 function paint(){var n=document.getElementById('fr-time');if(n)n.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');var b=document.getElementById('fr-start');if(b)b.textContent=timer?'Pause':'Start'}
 function stop(){if(timer)clearInterval(timer);timer=null;paint()}
 function start(){if(!left)left=90;if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();timer=setInterval(function(){left=Math.max(0,left-1);paint();if(!left){stop();var n=document.getElementById('fr-note');if(n)n.textContent='Rest interval complete. Continue when ready.';if(navigator.vibrate)navigator.vibrate([160,100,160]);if('Notification'in window&&Notification.permission==='granted')new Notification('FORMA rest timer',{body:'Your rest interval is complete.'})}},1000);paint()}
@@ -54,7 +63,7 @@ function decorate(){addHeader();addNav();if(active){showPage(active);return}inje
 document.addEventListener('click',function(e){var b=e.target.closest('[data-feature-page]');if(b){e.preventDefault();e.stopImmediatePropagation();showPage(b.dataset.featurePage)}},true);
 window.addEventListener('forma:rendered',function(){active='';setTimeout(decorate,0)});
 window.addEventListener('forma:local-change',function(){if(active)showPage(active)});
-window.addEventListener('forma:cloud-status',function(e){var d=e.detail||{};if(d.label==='Synced'){last=new Date().toISOString();localStorage.setItem('forma-last-synced-at',last)}syncLabel(d.label||'Unknown')});
+window.addEventListener('forma:cloud-status',function(e){var d=e.detail||{};if(d.label==='Synced'){last=new Date().toISOString();try{localStorage.setItem('forma-last-synced-at',last)}catch(error){}}syncLabel(d.label||'Unknown')});
 window.addEventListener('online',function(){syncLabel('Online')});window.addEventListener('offline',function(){syncLabel('Offline')});
 
 document.addEventListener('DOMContentLoaded',decorate);setTimeout(decorate,0);

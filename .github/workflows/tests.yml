@@ -31,6 +31,7 @@ jobs:
         run: |
           node --check js/exercise-encyclopedia-seed.js
           node --check js/sparky-exercise-catalog.js
+          node --check sw.js
           node --check js/app.js
           node --check js/exercise-encyclopedia-core.js
           node --check js/exercise-encyclopedia.js
@@ -39,4 +40,4 @@ jobs:
           node --input-type=module --check < js/cloud-sync.js
 
       - name: Run JavaScript tests
-        run: node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js tests/sparky-exercise-catalog.test.js
+        run: node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js tests/sparky-exercise-catalog.test.js tests/pwa.test.js

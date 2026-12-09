@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "FORMA | Personal Performance",
+  "short_name": "FORMA",
+  "description": "Track workouts, plan training, review progress, and understand your fitness history.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f14",
+  "theme_color": "#0f568a",
+  "icons": [
+    {
+      "src": "./assets/forma-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/forma-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
