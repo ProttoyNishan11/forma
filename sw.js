@@ -67,19 +67,21 @@ async function networkFirst(request) {
   }
 }
 
-async function staleWhileRevalidate(request, event) {
-  const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(request);
-  const refresh = fetch(request).then(async response => {
+function staleWhileRevalidate(request, event) {
+  const cachePromise = caches.open(CACHE_NAME);
+  const refresh = cachePromise.then(cache => fetch(request).then(async response => {
     if (response && response.ok && response.type === 'basic') {
       await cache.put(request, response.clone());
     }
     return response;
-  }).catch(() => null);
+  }).catch(() => null)).catch(() => null);
 
+  // Extend the fetch event synchronously before returning the response promise.
   event.waitUntil(refresh.then(() => undefined));
-  if (cached) return cached;
-  return (await refresh) || Response.error();
+  return cachePromise
+    .then(cache => cache.match(request))
+    .then(cached => cached || refresh)
+    .then(response => response || Response.error());
 }
 
 self.addEventListener('fetch', event => {
