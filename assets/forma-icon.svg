@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>FORMA</title>
+  <rect width="512" height="512" rx="112" fill="#0b0f14"/>
+  <rect x="54" y="54" width="404" height="404" rx="92" fill="#0f568a"/>
+  <path d="M166 142h206v55H228v49h125v53H228v112h-62V142z" fill="#fff"/>
+  <path d="M352 142h47v55h-47z" fill="#84cef4"/>
+</svg>
