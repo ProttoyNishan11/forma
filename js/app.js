@@ -89,7 +89,8 @@ async function syncServerState(isRetry=false){
    saved.state.routines=Array.isArray(saved.state.routines)?saved.state.routines:[];const savedIssue=backupValidationError(saved.state);if(savedIssue)throw new Error('Saved SQLite data failed validation: '+savedIssue);
    db=saved.state;
    if(!Array.isArray(db.bodyWeightHistory))db.bodyWeightHistory=[];
-   db.settings={name:'Athlete',height:'',sound:false,membershipStartDate:'',membershipEndDate:'',...(db.settings||{})};
+   db.settings={name:'Athlete',height:'',sound:false,membershipStartDate:'',membershipEndDate:'',...(db.settings||{}),theme:normalizeTheme(db.settings?.theme)};
+   applyTheme(db.settings.theme);
    if(!Object.prototype.hasOwnProperty.call(db,'draft'))db.draft=null;
    draft=db.draft&&Array.isArray(db.draft.exercises)?db.draft:null;
    try{localStorage.setItem(STORE,JSON.stringify(db));}catch(e){}
