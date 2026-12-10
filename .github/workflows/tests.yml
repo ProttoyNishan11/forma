@@ -40,4 +40,4 @@ jobs:
           node --input-type=module --check < js/cloud-sync.js
 
       - name: Run JavaScript tests
-        run: node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js tests/sparky-exercise-catalog.test.js tests/pwa.test.js
+        run: node --test tests/analytics.test.js tests/feature-suite.test.js tests/exercise-encyclopedia.test.js tests/sparky-exercise-catalog.test.js tests/pwa.test.js tests/ui-polish.test.js
