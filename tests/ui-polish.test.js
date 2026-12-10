@@ -35,3 +35,11 @@ test('PWA shell pre-caches the visual refresh stylesheet', () => {
   const sw = read('sw.js');
   assert.match(sw, /\.\/css\/forma-polish\.css/);
 });
+
+test('dashboard uses neutral active-day activity instead of a streak metric', () => {
+  const app = read('js/app.js');
+  assert.match(app, /activeDays=new Set\(monthSessions\(\)\.map\(s=>s\.date\)\)\.size/);
+  assert.match(app, /ACTIVE DAYS/);
+  assert.doesNotMatch(app, /CURRENT STREAK/);
+  assert.match(app, /YOUR TRAINING SPACE/);
+});
