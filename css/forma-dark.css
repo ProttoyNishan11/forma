@@ -1,0 +1,313 @@
+/* FORMA dark appearance. Applied through the saved theme preference. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1118;
+  --panel:#111b26;
+  --panel2:#162331;
+  --line:#283746;
+  --text:#e7eef4;
+  --muted:#9aabba;
+  --brand:#0f568a;
+  --lime:#79bce5;
+  --cyan:#8bc9e8;
+  --orange:#efb36f;
+  --red:#f08b91;
+  --shadow:0 12px 36px rgba(0,0,0,.24);
+}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#0b1118;color:#e7eef4}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 72% -18%,#173149 0%,transparent 40%),#0b1118}
+html[data-theme="dark"] a{color:#8fc9ec}
+html[data-theme="dark"] ::selection{background:#164b70;color:#fff}
+html[data-theme="dark"] .sidebar{
+  background:#0d151e;
+  border-right-color:#263544;
+  box-shadow:4px 0 20px rgba(0,0,0,.12);
+}
+html[data-theme="dark"] .brand-name{color:#edf4f8}
+html[data-theme="dark"] .brand-sub{color:#8297a8}
+html[data-theme="dark"] .nav-label{color:#8498a9}
+html[data-theme="dark"] .nav button{color:#a5b4c1}
+html[data-theme="dark"] .nav button:hover{background:#172431;color:#eef5fa}
+html[data-theme="dark"] .nav button.active{background:#12324a;color:#9bd3f2;box-shadow:inset 3px 0 #55a2d2}
+html[data-theme="dark"] .nav-icon{color:#91a7b8}
+html[data-theme="dark"] .assistant-mini{background:#111e2a;border-color:#2a3e4f}
+html[data-theme="dark"] .ai-row{color:#9bd2ec}
+html[data-theme="dark"] .assistant-mini p{color:#9aabba}
+html[data-theme="dark"] .profile-mini{border-top-color:#263544}
+html[data-theme="dark"] .profile-name{color:#e5edf3}
+html[data-theme="dark"] .profile-sub{color:#91a3b2}
+html[data-theme="dark"] .avatar{background:#1b3447;color:#9bd2ef}
+html[data-theme="dark"] .eyebrow{color:#9aabba}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#e7eef4}
+html[data-theme="dark"] .date-chip,
+html[data-theme="dark"] .icon-button{
+  background:#111c27;
+  color:#c4d1dc;
+  border-color:#2d4050;
+  box-shadow:none;
+}
+html[data-theme="dark"] .btn-primary{background:#0f568a;border-color:#2877a9;color:#fff}
+html[data-theme="dark"] .btn-primary:hover{background:#176b9f;border-color:#3c8dbb}
+html[data-theme="dark"] .btn-secondary{background:#1a2a38;border-color:#344b5d;color:#d6e4ee}
+html[data-theme="dark"] .btn-secondary:hover{background:#203547;border-color:#42627a}
+html[data-theme="dark"] .btn-ghost{background:#111c27;border-color:#314354;color:#c0cfda}
+html[data-theme="dark"] .btn-ghost:hover{background:#192938;border-color:#46647a;color:#f1f6f9}
+html[data-theme="dark"] .btn-danger{background:#3a2027;border-color:#70404a;color:#ffb5b9}
+html[data-theme="dark"] .welcome{
+  background:linear-gradient(115deg,#142535,#142c40 65%,#17354b);
+  border-color:#29465c;
+}
+html[data-theme="dark"] .welcome .eyebrow{color:#91cce9}
+html[data-theme="dark"] .welcome h2{color:#eff6fa}
+html[data-theme="dark"] .welcome p{color:#b2c2ce}
+html[data-theme="dark"] .metrics .metric,
+html[data-theme="dark"] .metric{
+  background:linear-gradient(145deg,#14202c,#111a24);
+  border-color:#293b4a;
+  box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+html[data-theme="dark"] .metric-head{color:#a6b6c3}
+html[data-theme="dark"] .metric-icon{background:#1a2d3d;border-color:#344d61;color:#91c9e9}
+html[data-theme="dark"] .metric-value{color:#f0f5f8}
+html[data-theme="dark"] .metric-foot{color:#94a6b4}
+html[data-theme="dark"] .panel{
+  background:linear-gradient(145deg,#131e29,#111a24);
+  border-color:#2b3b49;
+  box-shadow:0 3px 14px rgba(0,0,0,.12);
+}
+html[data-theme="dark"] .panel-sub{color:#9aabba}
+html[data-theme="dark"] .bar-track{background:#24313d}
+html[data-theme="dark"] .bar-fill{background:linear-gradient(180deg,#86c6e8,#286f9d)}
+html[data-theme="dark"] .bar-label{color:#91a4b3}
+html[data-theme="dark"] .bar-value{color:#c3d0da}
+html[data-theme="dark"] .choice-card,
+html[data-theme="dark"] .choice-card.gym,
+html[data-theme="dark"] .choice-card.outdoor{
+  background:linear-gradient(145deg,#172634,#121d28);
+  color:#e7eef4;
+  border-color:#304456;
+}
+html[data-theme="dark"] .choice-card:hover,
+html[data-theme="dark"] .choice-card.gym:hover,
+html[data-theme="dark"] .choice-card.outdoor:hover{
+  background:#1a2c3b;border-color:#5b8cac;
+}
+html[data-theme="dark"] .choice-icon{background:#17364c;color:#9ed4f0}
+html[data-theme="dark"] .gym .choice-icon{background:#1b3445;color:#a5cce2}
+html[data-theme="dark"] .outdoor .choice-icon{background:#1b382e;color:#a2d1b7}
+html[data-theme="dark"] .choice-title{color:#e7eef4}
+html[data-theme="dark"] .choice-sub{color:#a0b0bd}
+html[data-theme="dark"] .choice-start{color:#91c9e9}
+html[data-theme="dark"] .gym .choice-start{color:#a8cfe3}
+html[data-theme="dark"] .activity{border-bottom-color:#263541}
+html[data-theme="dark"] .activity-bullet{background:#193347;color:#9bcfee}
+html[data-theme="dark"] .activity-title{color:#e6eef4}
+html[data-theme="dark"] .activity-sub{color:#9aabba}
+html[data-theme="dark"] .activity-duration{color:#c3d0da}
+html[data-theme="dark"] .pill{background:#173249;border-color:#345a74;color:#b2ddf3}
+html[data-theme="dark"] .pill.gym{background:#1b303c;border-color:#3a5969;color:#b8d6e5}
+html[data-theme="dark"] .section-header p{color:#a0b0bd}
+html[data-theme="dark"] .field label{color:#bdcbd5}
+html[data-theme="dark"] .field small{color:#94a6b4}
+html[data-theme="dark"] .select,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .filter-input,
+html[data-theme="dark"] .set-row input{
+  background:#0d1721;
+  border-color:#344657;
+  color:#e7eef4;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#73899a}
+html[data-theme="dark"] option{background:#111c27;color:#e7eef4}
+html[data-theme="dark"] .log-type{background:#0d1721;border-color:#304354}
+html[data-theme="dark"] .log-type button{color:#a0b0bd}
+html[data-theme="dark"] .log-type button.selected{background:#1a3448;color:#a4d8f1;box-shadow:none}
+html[data-theme="dark"] .exercise-row,
+html[data-theme="dark"] .routine-editor-exercise,
+html[data-theme="dark"] .exercise-picker-panel,
+html[data-theme="dark"] .exercise-search-result{
+  background:#111d28;border-color:#304353;
+}
+html[data-theme="dark"] .exercise-thumb{background:#1a3448;color:#9ccfea}
+html[data-theme="dark"] .exercise-name{color:#e6eef4}
+html[data-theme="dark"] .exercise-meta,
+html[data-theme="dark"] .picker-hint{color:#9aabba}
+html[data-theme="dark"] .set-labels,
+html[data-theme="dark"] .set-number{color:#9aabba}
+html[data-theme="dark"] .remove-set{color:#9aabba}
+html[data-theme="dark"] .dashed-button{background:#101b25;border-color:#42586a;color:#c0cfda}
+html[data-theme="dark"] .empty-state{background:#101a24;border-color:#344657;color:#9aabba}
+html[data-theme="dark"] .empty-state strong{color:#e0e9ef}
+html[data-theme="dark"] .empty-state p{color:#9aabba}
+html[data-theme="dark"] .summary-stat{border-bottom-color:#263746;color:#e2ebf1}
+html[data-theme="dark"] .summary-stat span{color:#9aabba}
+html[data-theme="dark"] .timer-card{background:#102230;border-color:#31566e}
+html[data-theme="dark"] .timer-card .timer-val{color:#9bd3ef}
+html[data-theme="dark"] .session-card,
+html[data-theme="dark"] .library-item,
+html[data-theme="dark"] .routine-card{
+  background:linear-gradient(145deg,#14212d,#111b25);
+  border-color:#2d3e4d;
+  box-shadow:0 3px 13px rgba(0,0,0,.13);
+}
+html[data-theme="dark"] .session-date{background:#1c3446;color:#a6d6ef}
+html[data-theme="dark"] .session-date small{color:#9aabba}
+html[data-theme="dark"] .session-title,
+html[data-theme="dark"] .library-item h3,
+html[data-theme="dark"] .routine-card-title h3{color:#e6eef4}
+html[data-theme="dark"] .session-details,
+html[data-theme="dark"] .library-item p,
+html[data-theme="dark"] .routine-card-title p{color:#9aabba}
+html[data-theme="dark"] .session-right strong{color:#e2ebf1}
+html[data-theme="dark"] .detail-exercises{border-top-color:#2a3a48;color:#a8b8c5}
+html[data-theme="dark"] .detail-exercises b{color:#edf4f8}
+html[data-theme="dark"] .tag{background:#20303d;border-color:#35495a;color:#b4c3ce}
+html[data-theme="dark"] .library-actions{border-top-color:#293a48}
+html[data-theme="dark"] .calendar-day{background:#101b25;border-color:#304151;color:#c4d0d9}
+html[data-theme="dark"] .calendar-day:hover{background:#172b3b;border-color:#5a8baa}
+html[data-theme="dark"] .calendar-day.has-workout{background:#17344a;border-color:#3b7295;color:#b9e0f5}
+html[data-theme="dark"] .calendar-day.selected-day{outline-color:#8fc9ec}
+html[data-theme="dark"] .calendar-day .day-count{color:#9bd1ee}
+html[data-theme="dark"] .week-day{background:#101b25;border-color:#2c3d4c}
+html[data-theme="dark"] .week-day.current-day{background:#153149;border-color:#4a87ac;box-shadow:inset 0 0 0 1px #2c6285}
+html[data-theme="dark"] .week-day-name{color:#e0eaf0}
+html[data-theme="dark"] .week-day-name span{background:#21455f;color:#b6def2}
+html[data-theme="dark"] .week-day-routine{background:#183448;border-color:#345b75;color:#dceaf2}
+html[data-theme="dark"] .week-day-routine strong{color:#e1eef5}
+html[data-theme="dark"] .week-day-routine small{color:#a3c5d8}
+html[data-theme="dark"] .week-day-rest{color:#8397a6}
+html[data-theme="dark"] .today-routine{background:#111e29;border-color:#2d4050}
+html[data-theme="dark"] .today-routine-badge,
+html[data-theme="dark"] .routine-icon{background:#1b3549;color:#a1d2ec}
+html[data-theme="dark"] .today-routine-main strong,
+html[data-theme="dark"] .today-routine>div:nth-child(2) strong{color:#e5edf3}
+html[data-theme="dark"] .today-routine-main span,
+html[data-theme="dark"] .today-routine>div:nth-child(2) span{color:#9aabba}
+html[data-theme="dark"] .routine-day-chip{background:#172633;border-color:#344756;color:#b3c1cc}
+html[data-theme="dark"] .routine-day-chip.today{background:#19384f;border-color:#4c86a9;color:#b5def2}
+html[data-theme="dark"] .routine-exercise-preview{border-top-color:#293a48}
+html[data-theme="dark"] .routine-exercise-preview span{color:#d4e0e8}
+html[data-theme="dark"] .routine-exercise-preview small,
+html[data-theme="dark"] .routine-more,
+html[data-theme="dark"] .routine-note{color:#9aabba}
+html[data-theme="dark"] .routine-card-actions{border-top-color:#2b3b49}
+html[data-theme="dark"] .routine-format-example code{background:#0c1721;border-color:#344656;color:#abd7ef}
+html[data-theme="dark"] .log-progress-panel{background:#111d28}
+html[data-theme="dark"] .progress-track{background:#263542}
+html[data-theme="dark"] .progress-track span{background:#438db8}
+html[data-theme="dark"] .exercise-status{background:#172430;border-color:#3b4d5d;color:#bac8d2}
+html[data-theme="dark"] .exercise-status.complete{background:#17364a;border-color:#3d7597;color:#b7e1f6}
+html[data-theme="dark"] .exercise-status.skipped{background:#202832;border-color:#3b454d;color:#a2adb6}
+html[data-theme="dark"] .exercise-skipped{background:#0e1720}
+html[data-theme="dark"] .log-more-details{border-color:#2c3d4b}
+html[data-theme="dark"] .log-more-details summary{color:#a8cbe0}
+html[data-theme="dark"] .fine-print,
+html[data-theme="dark"] .analytics-footnote{color:#91a4b2}
+html[data-theme="dark"] .analytics-chart-panel,
+html[data-theme="dark"] .analytics-grid .panel{background:linear-gradient(145deg,#14212d,#111b25)}
+html[data-theme="dark"] .analytics-empty{background:#111d28}
+html[data-theme="dark"] .analytics-filter,
+html[data-theme="dark"] .analytics-filter-grid select{background:#0d1721;color:#e7eef4;border-color:#344657}
+html[data-theme="dark"] .report-options .panel{background:#111d28}
+html[data-theme="dark"] .settings-grid .panel{background:linear-gradient(145deg,#14212d,#111b25)}
+html[data-theme="dark"] .membership-panel{background:#111d28}
+html[data-theme="dark"] .membership-title{color:#e3edf3}
+html[data-theme="dark"] .membership-symbol{color:#93c8e6}
+html[data-theme="dark"] .membership-percent{color:#eff5f8}
+html[data-theme="dark"] .membership-track{background:#273947;border-color:#344959}
+html[data-theme="dark"] .membership-track span{background:linear-gradient(90deg,#0f568a,#62b4e2)}
+html[data-theme="dark"] .membership-dates,
+html[data-theme="dark"] .membership-foot{color:#a0b1be}
+html[data-theme="dark"] .membership-expired{color:#ff9fa4}
+html[data-theme="dark"] .toast{background:#0f568a;color:#fff}
+html[data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.72)}
+html[data-theme="dark"] .modal{
+  background:#121e29;
+  border-color:#344858;
+  color:#e7eef4;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] .modal-head h2{color:#edf4f8}
+html[data-theme="dark"] .modal-close{color:#b1bfca}
+html[data-theme="dark"] .success-mark{background:#19374b;color:#9bd1ef}
+html[data-theme="dark"] .jarvis{color:#9ed2eb}
+html[data-theme="dark"] .no-data{color:#9aabba}
+html[data-theme="dark"] .count-pill{background:#1a3448;color:#b8def1}
+html[data-theme="dark"] .forma-global-sync{background:#111f2b;border-color:#334b5d;color:#bad5e5}
+html[data-theme="dark"] .forma-global-sync small{color:#91a7b6}
+html[data-theme="dark"] .forma-rest-panel{background:#111e29;border-color:#354c5d;color:#e6eef4}
+html[data-theme="dark"] .forma-rest-head button{color:#c3d0da}
+html[data-theme="dark"] .forma-rest-presets button,
+html[data-theme="dark"] .forma-rest-actions button{background:#1a3040;border-color:#3b5568;color:#dbe8f0}
+html[data-theme="dark"] .forma-rest-actions button{background:#0f568a;border-color:#2877a9;color:#fff}
+html[data-theme="dark"] .forma-record{background:#121f2a;border-color:#344757}
+html[data-theme="dark"] .forma-record span,
+html[data-theme="dark"] .forma-record small{color:#9aabba}
+html[data-theme="dark"] .forma-record strong{color:#b9def2}
+html[data-theme="dark"] .mobile-nav{
+  background:rgba(12,20,29,.97);
+  border-top-color:#2a3a48;
+  box-shadow:0 -5px 22px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .mobile-nav button{color:#a2b1bd}
+html[data-theme="dark"] .mobile-nav button.active{background:#17364b;color:#a9d8f0}
+html[data-theme="dark"] .ee-view{--ee-panel:#121d2b;--ee-panel-raised:#172638;--ee-line:#304557;--ee-soft:#a4b7c5;--ee-cyan:#8acbec;--ee-violet:#b3a7ee;--ee-accent:#5ea8d3}
+html[data-theme="dark"] .ee-hero{background:radial-gradient(circle at 88% 12%,#34346b55,transparent 34%),linear-gradient(120deg,#101d2d,#13283b 58%,#18273d);border-color:#2c4560}
+html[data-theme="dark"] .ee-hero h2{color:#edf4f8}
+html[data-theme="dark"] .ee-hero p{color:#a8bacb}
+html[data-theme="dark"] .ee-stat,
+html[data-theme="dark"] .ee-exercise-card,
+html[data-theme="dark"] .ee-filters,
+html[data-theme="dark"] .ee-detail-panel,
+html[data-theme="dark"] .ee-editor-section,
+html[data-theme="dark"] .ee-editor-modal{background:linear-gradient(150deg,#162538,#111c2a);border-color:#2b4054;color:#e7eef4}
+html[data-theme="dark"] .ee-stat span,
+html[data-theme="dark"] .ee-exercise-card p,
+html[data-theme="dark"] .ee-detail-empty,
+html[data-theme="dark"] .ee-workspace-heading p{color:#9aabba}
+html[data-theme="dark"] .ee-stat strong,
+html[data-theme="dark"] .ee-exercise-card strong,
+html[data-theme="dark"] .ee-workspace-heading h3{color:#edf4f8}
+html[data-theme="dark"] .ee-tabs{background:#0e1824;border-color:#304354}
+html[data-theme="dark"] .ee-tab{color:#a4b5c3}
+html[data-theme="dark"] .ee-tab:hover{background:#1b2b39;color:#f0f6f9}
+html[data-theme="dark"] .ee-tab.is-active{background:#0f568a;color:#fff}
+html[data-theme="dark"] .ee-search{background:#0b1520;border-color:#30485e;color:#82cde8}
+html[data-theme="dark"] .ee-search input{color:#e7eef4}
+html[data-theme="dark"] .ee-count{background:#142235;border-color:#30485e;color:#bed4e2}
+html[data-theme="dark"] .ee-muscle-index-group{background:#111f2e;border-color:#293e52}
+html[data-theme="dark"] .ee-muscle-index-group h4{color:#a4bfd1}
+html[data-theme="dark"] .ee-muscle-index-group .ee-muscle-chips button{background:#172b3b;border-color:#38546a;color:#c6d6e1}
+html[data-theme="dark"] .ee-text-button{color:#9bd4f0}
+html[data-theme="dark"] .ee-media-credit{color:#9aabba}
+html[data-theme="dark"] .ee-media-credit a{color:#9bd4f0}
+html[data-theme="dark"] .ee-editor-modal .modal-actions{background:#121e29}
+html[data-theme="dark"] .analytics-grid .panel h2{color:#e7eef4}
+html[data-theme="dark"] .analytics-bar-track{background:#263542}
+html[data-theme="dark"] .analytics-bar-track span{background:#438eb9}
+html[data-theme="dark"] .analytics-bar-label,
+html[data-theme="dark"] .analytics-bar-value{color:#a2b2bf}
+html[data-theme="dark"] .analytics-breakdown-label,
+html[data-theme="dark"] .analytics-breakdown-meta{color:#a3b2bf}
+html[data-theme="dark"] .analytics-breakdown-track{background:#263542}
+html[data-theme="dark"] .analytics-breakdown-track span{background:#438eb9}
+html[data-theme="dark"] .analytics-extra-grid>div{background:#172634;border-color:#304658}
+html[data-theme="dark"] .analytics-extra-grid span{color:#9aabba}
+html[data-theme="dark"] .analytics-extra-grid strong{color:#e8f0f5}
+html[data-theme="dark"] .analytics-footnote{color:#91a4b2}
+html[data-theme="dark"] .analytics-filter-grid input,
+html[data-theme="dark"] .analytics-filter-grid select{background:#0d1721;border-color:#344657;color:#e7eef4}
+html[data-theme="dark"] .cloud-sync-panel .cloud-status-copy,
+html[data-theme="dark"] .cloud-account-info{color:#a7b7c3}
+html[data-theme="dark"] .cloud-sync-panel .pill{background:#173249;color:#b2ddf3;border-color:#345a74}
+html[data-theme="dark"] .routine-modal-backdrop .modal{background:#121e29}
+html[data-theme="dark"] .report-preview{background:#fff;color:#182027}
+html[data-theme="dark"] .report-preview h2,html[data-theme="dark"] .report-preview h3{color:#182027}
+html[data-theme="dark"] .report-preview p,html[data-theme="dark"] .report-preview .muted{color:#667078}
+html[data-theme="dark"] .report-preview th{background:#edf2f5}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme="dark"] *,html[data-theme="dark"] *::before,html[data-theme="dark"] *::after{transition:none!important}
+}
