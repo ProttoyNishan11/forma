@@ -1,0 +1,45 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('FORMA visual refresh is loaded after the base stylesheet', () => {
+  const html = read('index.html');
+  const base = html.indexOf('css/styles.css');
+  const refresh = html.indexOf('css/forma-polish.css');
+  assert.ok(base >= 0, 'base stylesheet remains linked');
+  assert.ok(refresh > base, 'visual refresh loads after base styles');
+  assert.match(html, /assets\/forma-icon\.svg/);
+});
+
+test('visual refresh preserves the FORMA blue brand and accessible controls', () => {
+  const css = read('css/forma-polish.css');
+  assert.match(css, /--brand:\s*#0f568a/i);
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /forced-colors:\s*active/);
+});
+
+test('responsive weekly schedule and mobile navigation are present', () => {
+  const css = read('css/forma-polish.css');
+  assert.match(css, /\.week-schedule-grid/);
+  assert.match(css, /grid-template-columns:\s*repeat\(7,minmax\(112px,1fr\)\)/);
+  assert.match(css, /\.mobile-nav/);
+  assert.match(css, /safe-area-inset-bottom/);
+});
+
+test('PWA shell pre-caches the visual refresh stylesheet', () => {
+  const sw = read('sw.js');
+  assert.match(sw, /\.\/css\/forma-polish\.css/);
+});
+
+test('dashboard uses neutral active-day activity instead of a streak metric', () => {
+  const app = read('js/app.js');
+  assert.match(app, /activeDays=new Set\(monthSessions\(\)\.map\(s=>s\.date\)\)\.size/);
+  assert.match(app, /ACTIVE DAYS/);
+  assert.doesNotMatch(app, /CURRENT STREAK/);
+  assert.match(app, /YOUR TRAINING SPACE/);
+});
