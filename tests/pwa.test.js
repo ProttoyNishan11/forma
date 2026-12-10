@@ -23,7 +23,7 @@ test('index links the manifest, mobile web-app metadata, and scoped service work
 });
 
 test('service worker precaches the app shell and removes only older FORMA caches', () => {
-  for (const asset of ['index.html', 'css/styles.css', 'js/app.js', 'assets/sparky-exercises.json']) {
+  for (const asset of ['index.html', 'css/styles.css', 'css/forma-polish.css', 'css/forma-dark.css', 'js/app.js', 'assets/sparky-exercises.json']) {
     assert.ok(worker.includes("'./" + asset + "'"), 'missing app-shell asset: ' + asset);
   }
   assert.match(worker, /key\.startsWith\(CACHE_PREFIX\)/);

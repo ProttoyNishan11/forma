@@ -3,7 +3,7 @@
  * responses, Firebase data, and third-party media are never cached here.
  */
 const CACHE_PREFIX = 'forma-app-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
+const CACHE_NAME = CACHE_PREFIX + 'v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const APP_SHELL = [
   './assets/sparky-exercises.json',
   './css/styles.css',
   './css/forma-polish.css',
+  './css/forma-dark.css',
   './js/analytics.js',
   './js/exercise-encyclopedia-seed.js',
   './js/sparky-exercise-catalog.js',
