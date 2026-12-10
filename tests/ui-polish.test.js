@@ -51,16 +51,16 @@ test('theme selection offers system, light, and dark preferences and applies the
   assert.match(app, /function applyTheme\(/);
   assert.match(app, /profile-theme/);
   assert.match(app, /applyTheme\(db\.settings\.theme/);
-  assert.match(index, /css/forma-dark\.css/);
+  assert.ok(index.includes('css/forma-dark.css'));
   assert.match(app, /theme:\s*normalizeTheme\(next\.settings\?\.theme\)/);
 });
 
 test('dark theme stylesheet covers navigation, forms, dashboard, and exercise encyclopedia', () => {
   const css = read('css/forma-dark.css');
-  assert.match(css, /:root\\[data-theme="dark"\\]/);
-  assert.match(css, /\\.sidebar/);
-  assert.match(css, /\\.field input/);
-  assert.match(css, /\\.ee-view/);
+  assert.ok(css.includes(':root[data-theme="dark"]'));
+  assert.ok(css.includes('.sidebar'));
+  assert.ok(css.includes('.field input'));
+  assert.ok(css.includes('.ee-view'));
   assert.match(css, /prefers-reduced-motion/);
 });
 
