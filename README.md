@@ -11,6 +11,8 @@ FORMA is a responsive web application for tracking Home, Gym, and Outdoor workou
 
 ## Features
 
+- Use the refreshed FORMA visual system: a calm blue-and-slate interface, the original FORMA app mark, consistent page surfaces, responsive weekly planning, and clearer keyboard focus states.
+
 ### Training
 - Record workout date, location, session name, start and end times, duration, body weight, notes, exercises, and set-by-set results.
 - Track repetition-based, time-based, and distance-based exercises.
