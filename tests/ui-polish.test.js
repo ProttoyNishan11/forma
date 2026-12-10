@@ -69,3 +69,18 @@ test('selected theme is included in backups and retained when workout data is cl
   assert.match(app, /theme:\s*normalizeTheme\(obj\.settings\?\.theme\)/);
   assert.match(app, /theme:\s*db\.settings\.theme/);
 });
+
+test('theme is normalized across browser storage, SQLite hydration, backup restore, and Firebase state', () => {
+  const app = read('js/app.js');
+  assert.match(app, /theme:normalizeTheme\(migrated\.settings\?\.theme\)/);
+  assert.match(app, /theme:normalizeTheme\(db\.settings\?\.theme\)/);
+  assert.match(app, /theme:normalizeTheme\(obj\.settings\?\.theme\)/);
+  assert.match(app, /theme:normalizeTheme\(next\.settings\?\.theme\)/);
+  assert.match(app, /applyTheme\(db\.settings\.theme\)/);
+});
+
+test('offline service worker version includes the selectable theme stylesheet', () => {
+  const sw = read('sw.js');
+  assert.match(sw, /CACHE_NAME = CACHE_PREFIX \+ 'v3'/);
+  assert.match(sw, /\.\/css\/forma-dark\.css/);
+});
