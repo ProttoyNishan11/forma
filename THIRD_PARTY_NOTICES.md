@@ -151,3 +151,16 @@ The upstream notice states that 1,236 exercise entries include identifiers from 
 The upstream notice identifies 25 exercise videos as originating from [Your Move](https://ymove.app/free-exercise-videos), under its free-video terms. These videos may be used for commercial purposes with credit, but may not be sold or redistributed as a standalone product or video library. They must be credited as **"Exercise video by Your Move"** with a link to [Your Move's exercise API](https://ymove.app/exercise-api). Do not use these videos to train a machine-learning model without a separate written agreement with Your Move. The FORMA detail panel displays the required credit for the videos it embeds.
 
 The remaining SparkyFitness demonstration media is covered by the SparkyFitness license and the permission noted above.
+
+
+## ExerciseDB V1 online catalogue (AscendAPI)
+
+FORMA includes an optional, read-only ExerciseDB V1 browser in the Exercise Library. It requests small pages from the hosted free API only when the user opens the online tab, searches, browses, or loads another page. The response is not imported into saved exercises, routines, workout history, local storage, or the cloud-sync dataset. The interface displays AscendAPI credit and links to the API documentation.
+
+**Free-tier terms:** AscendAPI documents the hosted V1 tier as 1,500 exercises with 180p GIFs, no API key, strict rate limits, and non-commercial use only. Do not use this free endpoint in a monetized product or commercial deployment. Review the current provider terms before changing how the integration is used.
+
+## RepDB preview animations
+
+FORMA bundles five reduced-size animated WebP samples converted from the RepDB Preview pack supplied for this project: Ab Wheel Rollout, Bicep Curl, Front Squat, Mountain Climbers, and Pull-up. They appear only when a matching exercise is selected in the existing Exercise Encyclopedia. The previews are adapted (resized and re-encoded) and visibly credited to RepDB with a link to the CC BY-NC 4.0 license.
+
+**License note:** the attached RepDB Preview README identifies its sample pack as CC BY-NC 4.0 and non-commercial only. The preview pack is not the complete paid dataset. Keep these sample animations out of commercial, paid, advertising-supported, or client work unless you obtain an appropriate commercial license from RepDB.

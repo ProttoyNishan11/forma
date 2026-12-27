@@ -216,3 +216,9 @@ The Firebase web configuration is intentionally client-side. Data access is cont
 The repository currently has no license file. Do not assume that the source is available for redistribution under an open-source license.
 
 For implementation details, see [ARCHITECTURE.md](ARCHITECTURE.md).
+
+### Online exercise references and movement previews
+
+The Exercise Library now has an optional **ExerciseDB Online** tab. It connects to the keyless ExerciseDB V1 free endpoint on demand, supports search and cursor-based browsing, and keeps online records separate from your saved FORMA data. ExerciseDB's free hosted tier is documented for non-commercial use and requires AscendAPI attribution.
+
+Five adapted RepDB Preview animations are included for matching exercises in the built-in Encyclopedia: Ab Wheel Rollout, Bicep Curl, Front Squat, Mountain Climbers, and Pull-up. They are resized and re-encoded WebP samples with visible RepDB / CC BY-NC 4.0 attribution. The attached RepDB Preview pack identifies the samples as non-commercial only. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing or using FORMA commercially.
