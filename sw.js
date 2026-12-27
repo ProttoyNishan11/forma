@@ -3,7 +3,7 @@
  * responses, Firebase data, and third-party media are never cached here.
  */
 const CACHE_PREFIX = 'forma-app-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v4';
+const CACHE_NAME = CACHE_PREFIX + 'v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const APP_SHELL = [
   './css/forma-polish.css',
   './css/forma-dark.css',
   './css/exercisedb.css',
+  './css/repdb-animation-library.css',
   './js/analytics.js',
   './js/exercise-encyclopedia-seed.js',
   './js/sparky-exercise-catalog.js',
@@ -27,6 +28,8 @@ const APP_SHELL = [
   './js/exercise-encyclopedia-core.js',
   './js/exercise-encyclopedia.js',
   './js/exercisedb-core.js',
+  './js/repdb-animation-data.js',
+  './js/repdb-animation-library.js',
   './js/exercisedb-integration.js',
   './js/feature-suite.js',
   './js/firebase-config.js',

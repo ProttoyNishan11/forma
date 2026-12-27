@@ -159,8 +159,17 @@ FORMA includes an optional, read-only ExerciseDB V1 browser in the Exercise Libr
 
 **Free-tier terms:** AscendAPI documents the hosted V1 tier as 1,500 exercises with 180p GIFs, no API key, strict rate limits, and non-commercial use only. Do not use this free endpoint in a monetized product or commercial deployment. Review the current provider terms before changing how the integration is used.
 
-## RepDB preview animations
+## RepDB Preview animation samples
 
-FORMA bundles five reduced-size animated WebP samples converted from the RepDB Preview pack supplied for this project: Ab Wheel Rollout, Bicep Curl, Front Squat, Mountain Climbers, and Pull-up. They appear only when a matching exercise is selected in the existing Exercise Encyclopedia. The previews are adapted (resized and re-encoded) and visibly credited to RepDB with a link to the CC BY-NC 4.0 license.
+The supplied ZIP separates RepDB's free static illustration dataset from its animation preview bundle. FORMA uses the 30-exercise **RepDB Preview** animation sample, not the full paid animation dataset.
 
-**License note:** the attached RepDB Preview README identifies its sample pack as CC BY-NC 4.0 and non-commercial only. The preview pack is not the complete paid dataset. Keep these sample animations out of commercial, paid, advertising-supported, or client work unless you obtain an appropriate commercial license from RepDB.
+The Exercise Library's RepDB Animations tab uses the English preview metadata supplied in `preview.en.json`, reduced to the fields needed for browsing and stored in `js/repdb-animation-data.js`. When an exercise is selected, FORMA requests only that animation from RepDB's official preview host:
+
+- Male character: `https://repdb.co/preview/images/animations/<slug>.webp`
+- Female character: `https://repdb.co/preview/female/images/animations/<slug>.webp`
+
+The site also retains five locally bundled, resized sample clips for matched exercises in the existing Encyclopedia. All 30 preview exercises are available in the RepDB Animations tab with a male/female selector. The browser loads only the currently selected clip rather than fetching the entire collection.
+
+**Licence:** RepDB identifies this 30-animation preview pack as **CC BY-NC 4.0**, for evaluation and non-commercial projects only. The preview pack is not a commercial licence and does not grant commercial use of the paid animation collection. Do not use these preview animations in paid apps, advertising-supported products, client work, or other monetized deployments. Obtain a suitable commercial licence directly from RepDB before such use. FORMA displays visible attribution and links to RepDB and the licence.
+
+The separate `repdb-free/` folder in the supplied ZIP contains static exercise illustrations under a different attribution licence; those static assets are not imported by this animation integration.
