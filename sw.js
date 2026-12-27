@@ -3,23 +3,31 @@
  * responses, Firebase data, and third-party media are never cached here.
  */
 const CACHE_PREFIX = 'forma-app-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/forma-icon.svg',
   './assets/exercise-muscle-map.svg',
+  './assets/exercise-media/repdb/ab-wheel-rollout.webp',
+  './assets/exercise-media/repdb/bicep-curl.webp',
+  './assets/exercise-media/repdb/front-squat.webp',
+  './assets/exercise-media/repdb/mountain-climbers.webp',
+  './assets/exercise-media/repdb/pull-up.webp',
   './assets/sparky-exercises.json',
   './css/styles.css',
   './css/forma-polish.css',
   './css/forma-dark.css',
+  './css/exercisedb.css',
   './js/analytics.js',
   './js/exercise-encyclopedia-seed.js',
   './js/sparky-exercise-catalog.js',
   './js/app.js',
   './js/exercise-encyclopedia-core.js',
   './js/exercise-encyclopedia.js',
+  './js/exercisedb-core.js',
+  './js/exercisedb-integration.js',
   './js/feature-suite.js',
   './js/firebase-config.js',
   './js/cloud-sync.js'
