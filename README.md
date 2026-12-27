@@ -7,6 +7,8 @@
 
 FORMA is a responsive web application for tracking Home, Gym, and Outdoor workouts. It includes guided workout logging, weekly routines, progress charts, advanced analytics, personal records, a training calendar, rest timing, reports, and data backup tools.
 
+[![Architecture diagram of prottoynishan11/forma](https://gitdiagram.com/prottoynishan11/forma/diagram.png)](https://gitdiagram.com/prottoynishan11/forma?utm_source=readme&utm_medium=picture)
+
 **Live application:** https://prottoynishan11.github.io/forma/
 
 ## Features
