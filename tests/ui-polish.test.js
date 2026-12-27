@@ -80,6 +80,6 @@ test('theme is normalized across browser storage, SQLite hydration, backup resto
 
 test('offline service worker increments its cache version for the appearance update', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes("CACHE_NAME = CACHE_PREFIX + 'v3'"));
+  assert.ok(sw.includes("CACHE_NAME = CACHE_PREFIX + 'v4'"));
   assert.ok(sw.includes("'./css/forma-dark.css'"));
 });
